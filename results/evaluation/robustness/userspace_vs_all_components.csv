@@ -1,0 +1,21 @@
+profile,rank,component,vendor_count,product_count,firmware_count,vulnerability_count,interpretation
+all_components,1,OpenSSL,21,999,6761,274,all-component RQ5
+all_components,2,zlib,20,815,3693,12,all-component RQ5
+all_components,3,curl,17,702,3164,138,all-component RQ5
+all_components,4,iptables,18,788,3141,4,all-component RQ5
+all_components,5,dnsmasq,17,674,2948,47,all-component RQ5
+all_components,6,Linux kernel,19,653,2839,7354,all-component RQ5
+all_components,7,BusyBox,18,679,2767,40,all-component RQ5
+all_components,8,Samba,15,507,2584,122,all-component RQ5
+all_components,9,PPP,15,605,2443,6,all-component RQ5
+all_components,10,libxml2,13,466,2378,88,all-component RQ5
+userspace_only,1,OpenSSL,21,999,6761,274,userspace-focused RQ5
+userspace_only,2,zlib,20,815,3693,12,userspace-focused RQ5
+userspace_only,3,curl,17,702,3164,138,userspace-focused RQ5
+userspace_only,4,iptables,18,788,3141,4,userspace-focused RQ5
+userspace_only,5,dnsmasq,17,674,2948,47,userspace-focused RQ5
+userspace_only,6,BusyBox,18,679,2767,40,userspace-focused RQ5
+userspace_only,7,Samba,15,507,2584,122,userspace-focused RQ5
+userspace_only,8,PPP,15,605,2443,6,userspace-focused RQ5
+userspace_only,9,libxml2,13,466,2378,88,userspace-focused RQ5
+userspace_only,10,SQLite,17,485,2301,30,userspace-focused RQ5

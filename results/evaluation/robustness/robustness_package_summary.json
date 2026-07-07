@@ -1,0 +1,22 @@
+{
+  "name": "firmtrace_robustness_sensitivity",
+  "overview_rows": 7,
+  "input_counts": {
+    "balanced_component_rows": 25,
+    "balanced_vulnerability_rows": 25,
+    "date_quality_profiles": 3,
+    "vendor_dominance_rows": 21,
+    "vendor_leave_one_out_rows": 22
+  },
+  "outputs": {
+    "date_quality_csv": "date_quality_profile_summary.csv",
+    "overview_csv": "robustness_overview.csv",
+    "rq_delta_csv": "rq_delta_summary.csv",
+    "userspace_delta_csv": "userspace_vs_all_components.csv",
+    "vendor_stability_csv": "vendor_leave_one_out_stability.csv"
+  },
+  "notes": [
+    "Paths in this public summary are relative to results/evaluation/robustness.",
+    "The full private run retained raw firmware and large intermediate indexes that are not redistributed."
+  ]
+}

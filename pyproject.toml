@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "firmtrace"
+version = "0.1.0"
+description = "Longitudinal IoT firmware supply-chain measurement framework."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "FIRMTRACE maintainers" }
+]
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "networkx>=3.2,<4",
+  "requests>=2.31",
+  "SQLAlchemy>=2.0,<3",
+]
+
+[project.scripts]
+firmtrace = "firmtrace.cli:main"
+firmtrace-extraction-batch-report = "firmtrace.evaluation.extraction_batch_report:main"
+firmtrace-extraction-success-rate = "firmtrace.evaluation.extraction_success_rate:main"
+firmtrace-measurements = "firmtrace.evaluation.measurements:main"
+firmtrace-normalization-metrics = "firmtrace.evaluation.normalization_metrics:main"
+firmtrace-vulnerability-mapping-metrics = "firmtrace.evaluation.vulnerability_mapping_metrics:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

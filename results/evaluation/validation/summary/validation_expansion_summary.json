@@ -1,0 +1,98 @@
+{
+  "error_reason_counts": [
+    {
+      "error_category": "multi_version_firmware_evidence",
+      "rows": "8",
+      "stage": "phase3_component_identification"
+    },
+    {
+      "error_category": "soname_version_conflict",
+      "rows": "4",
+      "stage": "phase3_component_identification"
+    },
+    {
+      "error_category": "version_string_noise",
+      "rows": "1",
+      "stage": "phase3_component_identification"
+    },
+    {
+      "error_category": "insufficient_advisory_evidence",
+      "rows": "1",
+      "stage": "phase5_vulnerability_mapping"
+    },
+    {
+      "error_category": "unresolved_cpe_potential",
+      "rows": "17",
+      "stage": "phase5_vulnerability_mapping"
+    },
+    {
+      "error_category": "unresolved_cpe_potential_without_ranges",
+      "rows": "37",
+      "stage": "phase5_vulnerability_mapping"
+    },
+    {
+      "error_category": "version_range_boundary",
+      "rows": "1",
+      "stage": "phase5_vulnerability_mapping"
+    }
+  ],
+  "inputs": {
+    "component_metrics": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/component_identification_openai_300/component_identification_llm_eval_metrics.json",
+    "error_reason_counts": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/validation_error_reason_counts.csv",
+    "normalization_gold": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/normalization_openai_300/normalization_llm_eval_gold.csv",
+    "normalization_predictions": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/normalization_openai_300/normalization_llm_eval_predictions_decided.csv",
+    "normalization_summary": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/normalization_openai_300/normalization_llm_annotation_summary.json",
+    "vulnerability_gold": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/vulnerability_openai_300/vulnerability_llm_eval_gold.csv",
+    "vulnerability_predictions": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/vulnerability_openai_300/vulnerability_llm_eval_predictions_decided.csv",
+    "vulnerability_summary": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/vulnerability_openai_300/vulnerability_llm_batch_summary.json"
+  },
+  "metrics": {
+    "component_identification_precision": 0.9566666666666667,
+    "normalization_precision": 1.0,
+    "normalization_recall": 1.0,
+    "vulnerability_mapping_precision": 0.9957805907172996,
+    "vulnerability_mapping_recall": 1.0,
+    "vulnerability_uncertain_rows": 53
+  },
+  "name": "scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_summary_300",
+  "output_dir": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary",
+  "outputs": {
+    "reason_csv": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary/validation_error_reason_counts.csv",
+    "summary_json": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary/validation_expansion_summary.json",
+    "validation_csv": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary/validation_expansion_summary.csv",
+    "validation_md": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary/validation_expansion_summary.md",
+    "validation_tex": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_summary/validation_expansion_summary.tex"
+  },
+  "validation_rows": [
+    {
+      "accepted": "287",
+      "notes": "LLM review of component name/version evidence.",
+      "precision": "0.9567",
+      "recall": "",
+      "rejected": "13",
+      "sample_rows": "300",
+      "stage": "Phase 3 component identification",
+      "uncertain": "0"
+    },
+    {
+      "accepted": "300",
+      "notes": "Top-1 canonical component/PURL/CPE normalization.",
+      "precision": "1.0000",
+      "recall": "1.0000",
+      "rejected": "0",
+      "sample_rows": "300",
+      "stage": "Phase 4 normalization",
+      "uncertain": "0"
+    },
+    {
+      "accepted": "244",
+      "notes": "CVE affectedness mapping review; uncertain rows reported separately.",
+      "precision": "0.9958",
+      "recall": "1.0000",
+      "rejected": "3",
+      "sample_rows": "300",
+      "stage": "Phase 5 vulnerability mapping",
+      "uncertain": "53"
+    }
+  ]
+}

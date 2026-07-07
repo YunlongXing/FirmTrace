@@ -1,0 +1,21 @@
+vendor,product,model,component,vulnerability_id,survival_days,first_seen,last_seen,first_record_id,last_record_id
+ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,CVE-1999-0656,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,CVE-1999-0656,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,CVE-2006-2935,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,CVE-2006-2935,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,CVE-2007-4998,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,CVE-2007-4998,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,NTP,CVE-2009-0021,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,NTP,CVE-2009-0021,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,NTP,CVE-2009-3563,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,NTP,CVE-2009-3563,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,CVE-2010-0742,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,CVE-2010-0742,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,CVE-2010-1633,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,CVE-2010-1633,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,CVE-2010-3864,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,CVE-2010-3864,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,CVE-2010-3875,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,CVE-2010-3875,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89
+ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,CVE-2010-3876,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_27bdba7a07638ab1,fw_https-dlcdnets-asus-com-pub-asus_8a98705148a7bd23
+ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,CVE-2010-3876,4926,2011-11-09,2025-05-05,fw_https-dlcdnets-asus-com-pub-asus_080af95bdefa48fe,fw_https-dlcdnets-asus-com-pub-asus_eab88f41d9c04b89

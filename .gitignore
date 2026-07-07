@@ -1,0 +1,65 @@
+# Python/build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+.venv/
+venv/
+
+# Local OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local databases and caches
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.cache/
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+*.pem
+*.key
+*_secret*
+*_credentials*
+
+# Firmware blobs and expanded filesystems
+data/
+firmware/
+firmware_blobs/
+extracted/
+extraction_roots/
+*.bin
+*.img
+*.chk
+*.trx
+*.w
+*.ubi
+*.ubifs
+
+# Large local experiment outputs
+reports/
+remote_artifacts/
+remote_validation/
+archive/
+archives/
+
+# Manuscript and generated presentation assets
+paper/
+paper_text/
+paper-output/
+publication_figures/
+submission_package/
+*.pdf
+*.png
+*.svg
+*.tex
+*.docx
+

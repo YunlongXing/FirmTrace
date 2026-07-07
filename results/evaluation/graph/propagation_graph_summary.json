@@ -1,0 +1,40 @@
+{
+  "name": "firmtrace_phase7_confirmed",
+  "generated_at": "2026-07-05T19:32:16+00:00",
+  "filters": {
+    "mapping_statuses": ["CONFIRMED"],
+    "min_component_confidence": 0.0,
+    "min_mapping_confidence": 0.0,
+    "top_n": 25
+  },
+  "input_firmware_rows": 7158,
+  "input_component_evolution_rows": 57370,
+  "selected_component_rows": 57370,
+  "selected_vulnerability_rows": 6292196,
+  "component_reuse_rows": 26,
+  "vulnerability_propagation_rows": 8579,
+  "firmware_cve_index_rows": 4333084,
+  "most_reused_vulnerable_component_rows": 25,
+  "graph_stats": {
+    "nodes": 17928,
+    "edges": 5966624,
+    "node_types": {
+      "Vendor": 21,
+      "Product": 1118,
+      "Firmware": 7158,
+      "Component": 26,
+      "ComponentVersion": 1026,
+      "CVE": 8579
+    },
+    "edge_types": {
+      "produces": 8276,
+      "contains": 57370,
+      "reuses": 14498,
+      "affected_by": 5886480
+    }
+  },
+  "outputs": {
+    "component_reuse_summary_csv": "component_reuse_summary.csv",
+    "propagation_graph_summary_json": "propagation_graph_summary.json"
+  }
+}

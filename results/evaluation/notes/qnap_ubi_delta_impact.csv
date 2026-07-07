@@ -1,0 +1,6 @@
+metric,before_qnap_ubi,after_qnap_ubi,delta
+Attempted firmware/layer rows,5523,7158,1635
+Component identification rows,106251,190605,84354
+Versioned normalized rows,30465,51193,20728
+Vulnerability mapping rows,4540111,8128250,3588139
+Canonical component versions,783,1025,242

@@ -1,0 +1,27 @@
+{
+  "component_annotations": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/component_identification_openai_300/component_identification_llm_annotations.csv",
+  "component_error_counts": {
+    "multi_version_firmware_evidence": 8,
+    "soname_version_conflict": 4,
+    "version_string_noise": 1
+  },
+  "component_error_rows": 13,
+  "generated_at": "2026-07-05T02:33:45Z",
+  "output_dir": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit",
+  "outputs": {
+    "component_errors_csv": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/phase3_component_identification_errors.csv",
+    "markdown": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/validation_error_audit.md",
+    "summary_csv": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/validation_error_reason_counts.csv",
+    "summary_json": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/validation_error_audit_summary.json",
+    "vulnerability_errors_csv": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/validation_error_audit/phase5_vulnerability_mapping_errors.csv"
+  },
+  "validation_dir": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705",
+  "vulnerability_annotations": "/Users/yunlongxing/Downloads/IoT_Firmware_Dataset/remote_artifacts/scale10k_plus_selected9k_underrepresented_dedup_20260704_validation_20260705/vulnerability_openai_300/vulnerability_llm_annotations.csv",
+  "vulnerability_error_counts": {
+    "insufficient_advisory_evidence": 1,
+    "unresolved_cpe_potential": 17,
+    "unresolved_cpe_potential_without_ranges": 37,
+    "version_range_boundary": 1
+  },
+  "vulnerability_error_rows": 56
+}

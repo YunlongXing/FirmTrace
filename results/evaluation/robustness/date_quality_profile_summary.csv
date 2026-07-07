@@ -1,0 +1,4 @@
+profile,survival_rows,max_survival_days,median_survival_days,patch_rows,median_patch_delay_days,published_median_patch_delay_days
+all_dates,985880,7134.0,111.0,985880,335.0,586
+confidence_ge_0_7,855884,4926.0,128.0,870449,335.0,594.0
+conservative_no_embedded_pre2010,842391,4926.0,116.0,856860,335.0,594.0

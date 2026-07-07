@@ -1,0 +1,6 @@
+rq,baseline_profile,variant_profile,baseline_top,variant_top,baseline_key_numbers,variant_key_numbers
+RQ1,raw confirmed,quality-filtered,OpenSSL,OpenSSL,21 vendors; 6761 firmware,21 vendors; 6761 firmware
+RQ2,raw confirmed,quality-filtered,CVE-1999-0656,CVE-2025-0725,19 vendors; 2325 firmware; 7995 days,17 vendors; 2261 firmware; 5754 days
+RQ3,raw confirmed,quality-filtered,CVE-1999-0656,CVE-1999-0656,7134 days; 9 firmware,4926 days; 32 firmware
+RQ4,raw confirmed,quality-filtered,Cudy,Cudy,median 631.0; unpatched 39422,median 631.0; unpatched 39422
+RQ2,quality-filtered confirmed,confirmed+potential,CVE-2025-0725,CVE-2009-1390,17 vendors; 2261 firmware; 5754 days,20 vendors; 5307 firmware; 7995 days

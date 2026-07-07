@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-07-05T19:45:59Z",
+  "nvd_query_errors": {
+    "affected_normalized_component_rows_sum": 0,
+    "error_class_counts": {},
+    "failed_unique_query_rows": 0,
+    "retry_priority_counts": {},
+    "retry_rows": 0,
+    "top_components_by_failed_queries": [],
+    "top_vendors_by_failed_queries": []
+  },
+  "survival_audit": {
+    "threshold_days": 3650,
+    "dated_survival_rows": 985880,
+    "outlier_rows": 19688,
+    "outlier_groups": 33,
+    "outlier_rows_flagged_exclude_or_recompute": 16228,
+    "max_survival_days_before_audit": 7134,
+    "max_survival_days_after_suspicious_first_date_filter": 4926,
+    "top_outlier_diagnosis": "The maximum survival before audit is 7134 days; 16228 threshold outlier rows have suspicious first-date evidence. After filtering those rows, the maximum survival is 4926 days."
+  },
+  "outputs": {
+    "nvd_query_error_retry_table_csv": "nvd_query_error_retry_table.csv",
+    "nvd_query_errors_by_component_csv": "nvd_query_errors_by_component.csv",
+    "nvd_query_errors_by_error_class_csv": "nvd_query_errors_by_error_class.csv",
+    "survival_outlier_clean_top20_csv": "survival_outlier_clean_top20.csv",
+    "survival_outlier_group_summary_csv": "survival_outlier_group_summary.csv",
+    "survival_outlier_release_context_csv": "survival_outlier_release_context.csv"
+  }
+}
