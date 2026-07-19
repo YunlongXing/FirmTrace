@@ -59,7 +59,7 @@ def test_repository_stores_vulnerability_mappings(tmp_path):
 
     assert len(ids) == 1
     assert rows[0]["vulnerability_id"] == "CVE-2020-1967"
-    assert rows[0]["mapping_status"] == "CONFIRMED"
+    assert rows[0]["mapping_status"] == "VERSION_RANGE_MATCH"
     assert rows[0]["match_method"] == "osv_version_query"
     assert rows[0]["evidence"]
     assert repository.stats()["vulnerability_mappings"] == 1
@@ -98,14 +98,14 @@ def test_cli_maps_direct_component_with_fixtures(tmp_path, capsys):
 
     row = json.loads(capsys.readouterr().out)
     assert row["vulnerability_id"] == "CVE-2020-1967"
-    assert row["mapping_status"] == "CONFIRMED"
+    assert row["mapping_status"] == "VERSION_RANGE_MATCH"
     assert row["evidence"]
 
 
 def test_vulnerability_mapping_metrics_and_cli(tmp_path, capsys):
     predictions = [
-        {"sample_id": "openssl", "vulnerability_id": "CVE-2020-1967", "mapping_status": "CONFIRMED", "confidence": 0.9},
-        {"sample_id": "openssl", "vulnerability_id": "CVE-2099-0001", "mapping_status": "POTENTIAL", "confidence": 0.5},
+        {"sample_id": "openssl", "vulnerability_id": "CVE-2020-1967", "mapping_status": "VERSION_RANGE_MATCH", "confidence": 0.9},
+        {"sample_id": "openssl", "vulnerability_id": "CVE-2099-0001", "mapping_status": "AMBIGUOUS", "confidence": 0.5},
     ]
     gold = [{"sample_id": "openssl", "vulnerability_id": "CVE-2020-1967"}]
 

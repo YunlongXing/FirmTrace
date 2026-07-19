@@ -2,14 +2,14 @@
 
 ## Goal
 
-Phase 8 turns the FIRMTRACE database or versioned experiment outputs into
+Phase 8 turns the FIRMTRACE database or frozen experiment artifacts into
 reproducible research outputs for the five measurement questions.
 
 For every RQ, the runner emits:
 
 - CSV report
 - LaTeX table
-- lightweight SVG chart
+- publication-ready SVG figure
 
 The default output layout is:
 
@@ -42,7 +42,7 @@ The database-backed measurement runner reads:
 By default, vulnerability measurements use `CONFIRMED` mappings only. Pass
 `--mapping-status ALL` to include both confirmed and potential mappings.
 
-The artifact-backed runner reads versioned Phase 6/7 outputs:
+The artifact-backed runner reads frozen Phase 6/7 outputs:
 
 - Phase 7 `component_reuse_summary.csv`
 - Phase 7 `vulnerability_propagation_summary.csv`
@@ -50,8 +50,8 @@ The artifact-backed runner reads versioned Phase 6/7 outputs:
 - Phase 6 `vulnerability_survival.csv`
 - Phase 6 `vendor_patch_delay_summary.csv`
 
-This is the recommended path for stable evaluation numbers because it is tied
-to a named baseline rather than a mutable SQLite working database.
+This is the recommended path for official paper numbers because it is tied to a
+named baseline artifact rather than a mutable SQLite working database.
 
 ## Research Questions
 
@@ -87,9 +87,10 @@ Metrics:
 
 Figure: top CVEs by affected vendor count.
 
-For date-bounded analyses, generate a clean RQ2 view before comparing
-propagation rankings. This filters firmware-CVE observations by release-date
-provenance and optionally excludes CVEs published after a stable cutoff date:
+For paper baselines, generate a clean/date-bounded RQ2 view before composing
+the final measurement directory. This filters firmware-CVE observations by
+release-date provenance and optionally excludes CVEs published after a stable
+cutoff date:
 
 ```bash
 PYTHONPATH=src python3 scripts/generate_clean_rq2_measurements.py \
@@ -109,8 +110,8 @@ The clean RQ2 output preserves the normal RQ2 columns and adds support files:
 - `support/rq2_removed_firmware_cve_sample.csv`
 - `support/rq2_filter_reason_counts.csv`
 
-Use the clean firmware-CVE index whenever the graph view and RQ2 table should
-share the same date-bounded population.
+When generating final figures, use the clean firmware-CVE index for Figure 6 so
+the graph visualization and RQ2 table share the same date-bounded population.
 
 ### RQ3: How Long Do Vulnerabilities Survive?
 
@@ -268,17 +269,12 @@ large graph exports. This is needed for confirmed+potential sensitivity graphs,
 where component/version list cells can exceed the standard 128 KiB parser
 limit.
 
-Quality-filtered measurement profiles can combine the base artifact outputs
-with clean RQ2, clean RQ3/RQ4, and userspace-focused RQ5 replacement tables.
-Keep the base run immutable, and write any quality-filtered outputs to a
-separate directory with a descriptive run name.
-
 ## Quality-Adjusted RQ3/RQ4
 
 Release-date inference can occasionally pick dates from embedded firmware text
 that are not firmware release dates, such as SNMP/MIB `LAST-UPDATED` fields.
-Keep the raw Phase 8 output immutable and generate a separate clean output for
-date-sensitive questions:
+For date-sensitive measurements, keep the raw measurement artifact immutable and
+generate a separate clean artifact for RQ3/RQ4:
 
 ```bash
 PYTHONPATH=src python3 scripts/generate_quality_checks.py \
@@ -316,8 +312,8 @@ The quality-check report derives its survival-outlier diagnosis from the
 current run's audited maximum and flagged-row counts, so older one-off date
 artifacts do not leak into later appendix text.
 
-Use the clean RQ3/RQ4 values for date-sensitive analyses, and report the
-raw-vs-clean sensitivity alongside them.
+Use the clean RQ3/RQ4 values in the main paper, and report the raw-vs-clean
+sensitivity in the appendix.
 
 For a broader release-date policy sensitivity analysis, generate profile-level
 tables:
@@ -380,4 +376,4 @@ bundle = ArtifactMeasurementRunner().run(
 ## Figure Format
 
 Figures are deterministic SVG bar charts. They are vector outputs suitable for
-reports, LaTeX tables, and downstream conversion.
+paper drafts, LaTeX inclusion, and downstream conversion to PDF.

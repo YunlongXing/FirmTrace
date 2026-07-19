@@ -1,0 +1,8 @@
+metric,accepted_or_complete,total,unweighted_sample_estimate,cluster_or_weighted_estimate,interval,denominator,interpretation
+component_name_precision,277,300,0.9233,not_available,0.8876--0.9484,sample rows,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+version_string_precision,286,300,0.9533,not_available,0.9232--0.9720,sample rows,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+canonical_normalization_precision_proxy,270,300,0.9000,not_available,0.8608--0.9291,sample rows,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+version_eligibility_precision_proxy,270,300,0.9000,not_available,0.8608--0.9291,sample rows,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+component_family_release_level_completeness,100,120,0.8333,not_available,0.7565--0.8894,reviewed releases,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+version_release_level_completeness,99,120,0.8250,not_available,0.7472--0.8826,reviewed releases,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest
+rq2_range_only_condition_audit_acceptance,20,20,1.0000,not_available,0.8389--1.0000,reviewed releases,sample-level audit; corpus weights and cluster bootstrap require full sampling-probability manifest

@@ -16,7 +16,7 @@ from firmtrace.collection.records import utc_now_iso
 from firmtrace.propagation.builder import PropagationGraphBuilder
 from firmtrace.propagation.export import export_neo4j_csv
 from firmtrace.propagation.graph import (
-    EDGE_AFFECTED_BY,
+    EDGE_MATCHES_ADVISORY,
     EDGE_REUSES,
     NODE_COMPONENT,
     NODE_COMPONENT_VERSION,
@@ -38,7 +38,7 @@ from firmtrace.propagation.ids import (
     product_node_id,
     vendor_node_id,
 )
-from firmtrace.vulnerabilities.records import VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL
+from firmtrace.vulnerabilities.records import mapping_status_set, normalize_mapping_status
 
 NODE_FIELDS = ["node_id", "node_type", "vendor", "product", "model", "record_id", "canonical_component", "canonical_id", "version", "vulnerability_id", "properties_json"]
 EDGE_FIELDS = ["source", "target", "edge_type", "count", "max_confidence", "product_count", "firmware_count", "mapping_count", "vulnerability_count", "properties_json"]
@@ -242,16 +242,7 @@ def _resolve_mapping_path(vulnerability_mapping_dir: str, vulnerability_mappings
 
 
 def _normalize_mapping_statuses(statuses: Optional[Sequence[str]]) -> set[str]:
-    if not statuses:
-        return {VULNERABILITY_CONFIRMED}
-    normalized = {str(status).upper() for status in statuses}
-    if "ALL" in normalized:
-        return {VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL}
-    allowed = {VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL}
-    unknown = normalized - allowed
-    if unknown:
-        raise ValueError(f"unknown mapping status: {sorted(unknown)}")
-    return normalized
+    return mapping_status_set(statuses)
 
 
 def _load_csv(path: Path) -> List[Dict[str, Any]]:
@@ -360,7 +351,7 @@ def _load_vulnerability_rows(
         record_id = str(row.get("record_id") or "")
         if record_id not in firmware_ids:
             continue
-        if str(row.get("mapping_status") or "").upper() not in statuses:
+        if normalize_mapping_status(row.get("mapping_status")) not in statuses:
             continue
         if _float_or_zero(row.get("confidence")) < min_mapping_confidence:
             continue
@@ -399,9 +390,9 @@ def _add_temporal_edges(
         component_id = component_node_id(canonical_id)
         cve_id = cve_node_id(vulnerability_id)
         attrs = _temporal_attrs(row)
-        increment_edge_count(nx_graph, product_id, cve_id, EDGE_AFFECTED_BY, **attrs)
-        increment_edge_count(nx_graph, vendor_id, cve_id, EDGE_AFFECTED_BY, **attrs, product_ids_set=[product_id])
-        increment_edge_count(nx_graph, component_id, cve_id, EDGE_AFFECTED_BY, **attrs, product_ids_set=[product_id], vendor_ids_set=[vendor_id])
+        increment_edge_count(nx_graph, product_id, cve_id, EDGE_MATCHES_ADVISORY, **attrs)
+        increment_edge_count(nx_graph, vendor_id, cve_id, EDGE_MATCHES_ADVISORY, **attrs, product_ids_set=[product_id])
+        increment_edge_count(nx_graph, component_id, cve_id, EDGE_MATCHES_ADVISORY, **attrs, product_ids_set=[product_id], vendor_ids_set=[vendor_id])
 
     survival_by_key = {
         (
@@ -426,7 +417,7 @@ def _add_temporal_edges(
         }
         for source in (component_id, product_id, vendor_id):
             if nx_graph.has_node(source) and nx_graph.has_node(cve_id):
-                increment_edge_count(nx_graph, source, cve_id, EDGE_AFFECTED_BY, **attrs)
+                increment_edge_count(nx_graph, source, cve_id, EDGE_MATCHES_ADVISORY, **attrs)
 
     _finalize_temporal_metrics(nx_graph)
 
@@ -556,7 +547,7 @@ def _component_reuse_summary(graph: PropagationGraph) -> List[Dict[str, Any]]:
                 versions.add(node.get("version") or "")
         for successor in nx_graph.successors(node_id):
             edge = nx_graph.get_edge_data(node_id, successor, default={})
-            if edge.get("edge_type") == EDGE_AFFECTED_BY and nx_graph.nodes[successor].get("node_type") == NODE_CVE:
+            if edge.get("edge_type") == EDGE_MATCHES_ADVISORY and nx_graph.nodes[successor].get("node_type") == NODE_CVE:
                 vulnerabilities.add(nx_graph.nodes[successor]["vulnerability_id"])
         rows.append(
             {
@@ -587,7 +578,7 @@ def _vulnerability_propagation_summary(graph: PropagationGraph) -> List[Dict[str
         for predecessor in nx_graph.predecessors(node_id):
             edge = nx_graph.get_edge_data(predecessor, node_id, default={})
             node = nx_graph.nodes[predecessor]
-            if edge.get("edge_type") != EDGE_AFFECTED_BY:
+            if edge.get("edge_type") != EDGE_MATCHES_ADVISORY:
                 continue
             if node.get("node_type") == NODE_VENDOR:
                 vendors.add(predecessor)

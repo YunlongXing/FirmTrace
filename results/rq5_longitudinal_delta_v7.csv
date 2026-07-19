@@ -1,0 +1,7 @@
+metric,full_history,single_current_release,normalized_delta,interpretation
+advisory_bearing_release_records,5891,899,per-release denominator differs,row-count delta is descriptive only
+firmware_advisory_pairs,4333084,916784,requires matched product-key denominator,not used alone as longitudinal evidence
+top_retrospective_range_advisory,CVE-2023-5678,CVE-2026-1965,rank changes,range-only ranking changes under single-current-release view
+top10_overlap,0/10,0/10,0 shared advisories,single symmetric overlap value
+product_component_version_episodes,"10,584",undefined,requires ordered release histories,non-definition row counts are not compared
+full_or_partial_range_exit_searches,reported in rq4_transition_state_table_v7.csv,undefined,requires later comparable release,single-current-release cannot classify transition states

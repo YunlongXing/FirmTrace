@@ -1,0 +1,8 @@
+edge_type,source,target,count,dedup_key
+PRODUCES,Vendor,Product,1118,"vendor_id, product_id"
+HAS_PRODUCT_KEY,Product,ProductKey,1143,"product_id, product_key"
+HAS_RELEASE,ProductKey,FirmwareRelease,7158,"product_key, record_id"
+HAS_OBSERVATION,FirmwareRelease,ComponentObservation,57370,"record_id, observation_id"
+OBSERVES_VERSION,ComponentObservation,ComponentVersion,57370,"observation_id, component_version_id"
+INSTANCE_OF,ComponentVersion,Component,1026,"component_version_id, component_id"
+MATCHES_ADVISORY_PAIR,FirmwareRelease,Advisory,4333084,"record_id, advisory_id"

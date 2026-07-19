@@ -1,0 +1,8 @@
+metric,value
+top_1_firmware_share,0.117849
+top_3_firmware_share,0.237371
+top_5_firmware_share,0.343507
+top_10_firmware_share,0.570298
+hhi_firmware_footprint,0.050188
+gini_firmware_footprint,0.276057
+tracked_component_families,26

@@ -42,6 +42,7 @@ from firmtrace.extraction.pipeline import FirmwareExtractionPipeline
 from firmtrace.extraction.manifest_runner import run_extraction_manifest
 from firmtrace.extraction.qnap import run_qnap_inner_manifest
 from firmtrace.extraction.scheduler import run_scheduled_extraction_manifest
+from firmtrace.figures import ArtifactPublicationFigureGenerator, PublicationFigureGenerator
 from firmtrace.measurements import MeasurementRunner, run_artifact_measurements
 from firmtrace.normalization.gold_sampling import generate_normalization_gold_sample
 from firmtrace.normalization.llm_annotation import run_normalization_llm_annotation
@@ -587,7 +588,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     vuln_list = subparsers.add_parser("vulnerability-list", help="List stored vulnerability mappings")
     vuln_list.add_argument("--limit", type=int, default=50)
-    vuln_list.add_argument("--mapping-status", choices=["CONFIRMED", "POTENTIAL"])
+    vuln_list.add_argument("--mapping-status", choices=MAPPING_STATUS_CHOICES)
     vuln_list.add_argument("--vulnerability-id")
     vuln_list.add_argument("--canonical-id")
     vuln_list.add_argument("--min-confidence", type=float)
@@ -660,8 +661,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--mapping-status",
         action="append",
         dest="mapping_statuses",
-        choices=["CONFIRMED", "POTENTIAL", "ALL"],
-        help="Mapping status to include; may be repeated, default: CONFIRMED",
+        choices=MAPPING_STATUS_CHOICES,
+        help="Mapping status to include; may be repeated, default: VERSION_RANGE_MATCH",
     )
 
     timeline_list = subparsers.add_parser("timeline-list", help="List stored firmware timelines")
@@ -728,8 +729,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--mapping-status",
         action="append",
         dest="mapping_statuses",
-        choices=["CONFIRMED", "POTENTIAL", "ALL"],
-        help="Mapping status to include; may be repeated, default: CONFIRMED",
+        choices=MAPPING_STATUS_CHOICES,
+        help="Mapping status to include; may be repeated, default: VERSION_RANGE_MATCH",
     )
     graph_artifact.add_argument("--top-n", type=int, default=50)
 
@@ -740,7 +741,7 @@ def build_parser() -> argparse.ArgumentParser:
     measurements.add_argument("--product")
     measurements.add_argument("--min-component-confidence", type=float, default=0.0)
     measurements.add_argument("--min-mapping-confidence", type=float, default=0.0)
-    measurements.add_argument("--mapping-status", choices=["CONFIRMED", "POTENTIAL", "ALL"], default="CONFIRMED")
+    measurements.add_argument("--mapping-status", choices=MAPPING_STATUS_CHOICES, default="VERSION_RANGE_MATCH")
 
     measurements_artifact = subparsers.add_parser(
         "measurements-artifact-run",
@@ -767,6 +768,25 @@ def build_parser() -> argparse.ArgumentParser:
     dataset_quality.add_argument("--component-quality-by-vendor")
     dataset_quality.add_argument("--output-dir", required=True)
     dataset_quality.add_argument("--name", default="dataset_quality")
+
+    figures = subparsers.add_parser("publication-figures", help="Generate USENIX-style SVG/PDF/PNG figures")
+    figures.add_argument("--output-dir", required=True)
+    figures.add_argument("--top-n", type=int, default=15)
+    figures.add_argument("--vendor")
+    figures.add_argument("--product")
+    figures.add_argument("--min-component-confidence", type=float, default=0.0)
+    figures.add_argument("--min-mapping-confidence", type=float, default=0.0)
+    figures.add_argument("--mapping-status", choices=MAPPING_STATUS_CHOICES, default="VERSION_RANGE_MATCH")
+
+    figures_artifact = subparsers.add_parser(
+        "publication-figures-artifact-run",
+        help="Generate USENIX-style SVG/PDF/PNG figures from Phase 6/7/8 artifacts",
+    )
+    figures_artifact.add_argument("--measurement-run-dir", required=True)
+    figures_artifact.add_argument("--graph-run-dir", required=True)
+    figures_artifact.add_argument("--timeline-run-dir", required=True)
+    figures_artifact.add_argument("--output-dir", required=True)
+    figures_artifact.add_argument("--top-n", type=int, default=15)
 
     return parser
 
@@ -1724,6 +1744,46 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(json.dumps(summary["outputs"], sort_keys=True))
         return 0
 
+    if args.command == "publication-figures":
+        paths = PublicationFigureGenerator(repository).generate_all(
+            output_dir=Path(args.output_dir),
+            top_n=args.top_n,
+            vendor=args.vendor,
+            product=args.product,
+            min_component_confidence=args.min_component_confidence,
+            min_mapping_confidence=args.min_mapping_confidence,
+            mapping_status=None if args.mapping_status == "ALL" else args.mapping_status,
+        )
+        print(
+            json.dumps(
+                {
+                    figure: {extension: str(path) for extension, path in outputs.items()}
+                    for figure, outputs in paths.items()
+                },
+                sort_keys=True,
+            )
+        )
+        return 0
+
+    if args.command == "publication-figures-artifact-run":
+        paths = ArtifactPublicationFigureGenerator().generate_all(
+            measurement_run_dir=args.measurement_run_dir,
+            graph_run_dir=args.graph_run_dir,
+            timeline_run_dir=args.timeline_run_dir,
+            output_dir=Path(args.output_dir),
+            top_n=args.top_n,
+        )
+        print(
+            json.dumps(
+                {
+                    figure: {extension: str(path) for extension, path in outputs.items()}
+                    for figure, outputs in paths.items()
+                },
+                sort_keys=True,
+            )
+        )
+        return 0
+
     parser.error(f"unknown command: {args.command}")
     return 2
 
@@ -1762,12 +1822,29 @@ def _add_vulnerability_source_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--nvd-retry-backoff-seconds", type=float, default=60.0)
 
 
+MAPPING_STATUS_CHOICES = [
+    "SKIPPED",
+    "AMBIGUOUS_IDENTITY",
+    "VERSION_RANGE_MATCH",
+    "CONTEXT_UNKNOWN",
+    "CONTEXT_INCOMPATIBLE",
+    "CONTEXT_COMPATIBLE",
+    "VALIDATED_EXPOSURE",
+    "VALIDATED_NOT_AFFECTED",
+    "AMBIGUOUS",
+    "CONFIGURATION_RELATED",
+    "CONFIRMED",
+    "POTENTIAL",
+    "ALL",
+]
+
+
 def _add_graph_filter_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--vendor")
     parser.add_argument("--product")
     parser.add_argument("--min-component-confidence", type=float, default=0.0)
     parser.add_argument("--min-mapping-confidence", type=float, default=0.0)
-    parser.add_argument("--mapping-status", choices=["CONFIRMED", "POTENTIAL"])
+    parser.add_argument("--mapping-status", choices=MAPPING_STATUS_CHOICES)
 
 
 def _graph_filters_from_args(args: argparse.Namespace) -> dict:
@@ -1776,7 +1853,7 @@ def _graph_filters_from_args(args: argparse.Namespace) -> dict:
         "product": args.product,
         "min_component_confidence": args.min_component_confidence,
         "min_mapping_confidence": args.min_mapping_confidence,
-        "mapping_status": args.mapping_status,
+        "mapping_status": None if args.mapping_status == "ALL" else args.mapping_status,
     }
 
 

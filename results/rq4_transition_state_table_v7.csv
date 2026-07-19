@@ -1,0 +1,5 @@
+state,count,interpretation
+FULL_RANGE_EXIT,352,all associated per-CVE rows for the transition search exit the recorded range by known later version
+PARTIAL_RANGE_EXIT,696,at least one associated row exits but another remains associated or unknown
+UNKNOWN_EVIDENCE,484,"ordinary component disappearance, unknown later version, partial extraction, or unknown date prevents range-exit evidence"
+RIGHT_CENSORED,6279,no later comparable evidence exits the range in public releases

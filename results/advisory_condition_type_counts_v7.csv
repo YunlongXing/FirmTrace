@@ -1,0 +1,12 @@
+condition_type,top20_rows,top20_share_percent
+build/applet/runtime,2,10.0
+build/option/runtime,1,5.0
+build/platform,1,5.0
+build/runtime,1,5.0
+feature/build/runtime,1,5.0
+feature/proxy/runtime,1,5.0
+feature/runtime,5,25.0
+input/runtime,1,5.0
+protocol/runtime,2,10.0
+redirect/authentication,2,10.0
+runtime sequence,3,15.0

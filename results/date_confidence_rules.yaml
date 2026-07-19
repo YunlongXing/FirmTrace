@@ -1,0 +1,18 @@
+high_confidence_threshold: 0.80
+source_priority:
+  - VENDOR_STRUCTURED_RELEASE_DATE
+  - VENDOR_RELEASE_NOTE_DATE
+  - VENDOR_PAGE_TEXT_DATE
+  - SIGNED_PACKAGE_METADATA_DATE
+  - FILENAME_DATE
+  - EMBEDDED_BUILD_DATE
+  - COPYRIGHT_OR_CHANGELOG_DATE
+  - COLLECTION_DATE
+conflict_resolution:
+  rule: choose highest-priority source; retain all conflict_set members
+  republished_page: mark is_republished when page timestamp conflicts with release context
+  embedded_date: never upgrades to high confidence without vendor release context
+same_date_ordering:
+  rule: same-day releases are order-unknown for remediation transitions
+manual_validation:
+  status: pending; queue exported as date_product_key_validation.csv

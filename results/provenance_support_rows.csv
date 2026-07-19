@@ -1,0 +1,4 @@
+support_table,rows,meaning
+legacy_contains_paths,57370,firmware-to-component observation paths
+legacy_instance_of_paths,14498,provenance paths from versions to component family
+legacy_matches_advisory_paths,5886480,mapping source-rule and evidence-path support rows

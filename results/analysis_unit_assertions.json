@@ -1,0 +1,35 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "assertion": "graph_node_total_equals_breakdown_sum",
+      "expected": 17928,
+      "observed": 17928,
+      "status": true
+    },
+    {
+      "assertion": "graph_edge_total_equals_breakdown_sum",
+      "expected": 5966624,
+      "observed": 5966624,
+      "status": true
+    },
+    {
+      "assertion": "firmware_advisory_pair_index_matches_graph_summary",
+      "expected": 4333084,
+      "observed": 4333084,
+      "status": true
+    },
+    {
+      "assertion": "normalized_rows_are_not_presence_grid",
+      "expected": ">186108",
+      "observed": 190605,
+      "status": true
+    },
+    {
+      "assertion": "product_keys_explain_latest_release_denominator",
+      "expected": ">=1118",
+      "observed": 1143,
+      "status": true
+    }
+  ]
+}

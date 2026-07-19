@@ -72,7 +72,9 @@ flowchart LR
    - Phase 7 implements a NetworkX propagation graph, graph query API, CLI
      queries, and Neo4j CSV export for vendor/component/CVE reuse analysis
    - Phase 8 implements reproducible measurement scripts for RQ1-RQ5, emitting
-     CSV reports, LaTeX tables, and lightweight SVG charts
+     CSV reports, LaTeX tables, and publication-ready SVG figures
+   - Phase 9 implements the full paper figure set as Matplotlib scripts with
+     SVG, PDF, and 300-DPI PNG outputs
 
 ## Data Contract
 
@@ -99,7 +101,7 @@ The Phase 1 Python package defines:
   occurrences preserve firmware-specific evidence such as paths and extraction
   confidence.
 - Reproducible measurement: code should be able to rebuild the same tables,
-  graphs, and summaries from versioned inputs.
+  graphs, and figures from versioned inputs.
 
 ## Phase Plan
 
@@ -112,4 +114,4 @@ The Phase 1 Python package defines:
 7. Propagation graph construction
 8. Measurement scripts
 9. Reproducible evaluation harness
-10. Reproducibility packaging
+10. Publication-quality figures

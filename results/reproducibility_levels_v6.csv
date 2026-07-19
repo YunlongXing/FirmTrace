@@ -1,0 +1,4 @@
+level,scope,requires_raw_firmware,requires_raw_advisory_records,limitations
+A1,regenerate publication figures and tables from released result CSV/JSON rows,no,no,does not rerun component or advisory mappers
+A2,rerun analysis tables from normalized/mapping/timeline rows if released,no,canonical derived rows,raw NVD/OSV/EPSS/KEV fetch snapshots are not present in compact local snapshot
+B,"reacquire, extract, and identify components from public firmware URLs","yes, reacquired from vendors","yes, from pinned or live feeds","URLs, vendor portals, and advisory records may change"

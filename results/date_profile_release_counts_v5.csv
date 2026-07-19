@@ -1,0 +1,4 @@
+profile,release_records,definition
+ALL_DATED,6548,analyzed release has any release_date
+HIGH_CONFIDENCE,5276,date_confidence >= 0.8
+VENDOR_PUBLISHED_ONLY,6180,date class starts with VENDOR_*

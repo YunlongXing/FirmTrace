@@ -1,0 +1,10 @@
+metric,value,interpretation
+tracked_component_families,26,predefined tracked families
+footprint_denominator,57370,sum of firmware-release/component-family observations
+top_1_share,0.117849,largest tracked family share
+top_5_share,0.343507,top five tracked family share
+top_10_share,0.570298,top ten tracked family share
+hhi,0.050188,raw HHI over tracked families
+uniform_hhi_baseline,0.038462,HHI if footprint were uniform
+normalized_hhi,0.012195,"0 uniform, 1 monopoly"
+gini,0.276057,unevenness over tracked families

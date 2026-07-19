@@ -381,17 +381,18 @@ Recommended split:
 - execution node: firmware extraction, temporary expanded filesystems, toolchain
   maintenance, and batch-level QA
 - archive node: metadata baseline DBs, firmware blobs, extraction run reports,
-  component/SBOM outputs, measurement CSVs, logs, checksums, and DONE markers
+  component/SBOM outputs, measurement CSVs, figures, logs, checksums, and DONE
+  markers
 
 Generate a plan without transferring data:
 
 ```bash
 firmtrace archive-sync \
   --run-dir reports/metadata_baseline_v2_20260602/extraction_runs/pilot_100_binwalk_20260602 \
-  --destination user@archive-host:/path/to/firmtrace_archive/metadata_baseline_v2_20260602 \
+  --destination user@archive.example.org:/path/to/firmtrace_archive/metadata_baseline \
   --output-dir reports/metadata_baseline_v2_20260602/archive_sync/pilot_100_binwalk_20260602 \
   --include-firmware \
-  --firmware-root /path/to/firmtrace_experiments/firmware_blobs/metadata_baseline_v2_20260602 \
+  --firmware-root /home/dragon/firmtrace_experiments/firmware_blobs/metadata_baseline_v2_20260602 \
   --include-extracted-policy none
 ```
 
@@ -403,7 +404,8 @@ The command writes:
 - `archive_sync_checksums.jsonl`: SHA-256 evidence for report files and
   firmware blobs
 - `archive_sync_firmware_files.txt`: relative firmware paths used by a batched
-  `rsync --files-from` transfer
+  `rsync --files-from` transfer, avoiding one SSH password prompt per firmware
+  file
 - `archive_sync_extracted_files.txt`: relative extracted tree paths used by a
   batched recursive `rsync --files-from` transfer when selected extracted
   outputs share the same extraction root
@@ -426,10 +428,10 @@ Run the transfer only after inspecting the plan:
 ```bash
 firmtrace archive-sync \
   --run-dir reports/metadata_baseline_v2_20260602/extraction_runs/pilot_100_binwalk_20260602 \
-  --destination user@archive-host:/path/to/firmtrace_archive/metadata_baseline_v2_20260602 \
+  --destination user@archive.example.org:/path/to/firmtrace_archive/metadata_baseline \
   --output-dir reports/metadata_baseline_v2_20260602/archive_sync/pilot_100_binwalk_20260602 \
   --include-firmware \
-  --firmware-root /path/to/firmtrace_experiments/firmware_blobs/metadata_baseline_v2_20260602 \
+  --firmware-root /home/dragon/firmtrace_experiments/firmware_blobs/metadata_baseline_v2_20260602 \
   --include-extracted-policy none \
   --execute
 ```
@@ -450,7 +452,7 @@ were enabled, generate a dry-run migration plan before moving anything:
 ```bash
 firmtrace archive-reindex-plan \
   --run-dir reports/metadata_baseline_v2_20260602/extraction_runs/vendor_batches_20260603/asus_remaining_after500 \
-  --archive-root /path/to/firmtrace_archive/metadata_baseline_v2_20260602 \
+  --archive-root /home/dragon/firmtrace_archive/metadata_baseline_v2_20260602 \
   --output-dir reports/metadata_baseline_v2_20260602/archive_reindex/vendor_batches_20260603 \
   --legacy-root extracted
 ```

@@ -1,0 +1,2 @@
+source_overlap_class,rows,interpretation
+compact_pair_index_without_source_field,4333084,source overlap requires pinned raw mapper-consumed advisory rows; not used as a primary claim

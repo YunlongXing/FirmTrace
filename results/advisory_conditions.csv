@@ -1,0 +1,8 @@
+vulnerability_id,components,condition_taxonomy,condition_state,source_status,condition_detail,primary_profile_action,historical_release_records_current_artifact,disclosure_date
+CVE-1999-0656,,CONFIGURATION_ONLY,NOT_APPLICABLE,CONFIGURATION_RELATED,"Configuration-related CVE, excluded from component-version advisory claims",EXCLUDED_CONFIGURATION_ONLY,,
+CVE-2006-2935,,SOURCE_CONFLICT,NOT_APPLICABLE,SOURCE_CONFLICT_RANGE;MODIFIED_AFTER_ENRICHMENT,NVD enrichment range and ASUS product chronology require primary-source adjudication,EXCLUDED_SOURCE_CONFLICT,,
+CVE-2007-4998,,SOURCE_CONFLICT,NOT_APPLICABLE,SOURCE_CONFLICT_COMPONENT,No extra condition recorded,EXCLUDED_SOURCE_CONFLICT,,
+CVE-2022-48174,BusyBox,SUBCOMPONENT_OR_APPLET,UNKNOWN,SOURCE_CONSISTENT,BusyBox ash applet/build and execution context are not validated in the compact derived artifact,DOWNGRADED_CONTEXT_UNKNOWN,2156,2023-08-22T19:16:31.080
+CVE-2025-0725,curl,DEPENDENCY_VERSION;RUNTIME_CODE_PATH,UNKNOWN,SOURCE_CONSISTENT,curl range candidate requires zlib <= 1.2.0.3 and automatic gzip decompression runtime path,DOWNGRADED_CONTEXT_UNKNOWN,2261,2025-02-05T10:15:22.980
+CVE-2025-46394,BusyBox,SUBCOMPONENT_OR_APPLET,UNKNOWN,SOURCE_CONSISTENT,BusyBox tar applet/build presence is not validated in the compact derived artifact,DOWNGRADED_CONTEXT_UNKNOWN,2169,2025-04-23T16:15:48.713
+CVE-2025-60876,BusyBox,SOURCE_CONFLICT,NOT_APPLICABLE,SOURCE_CONFLICT_RANGE;MODIFIED_AFTER_ENRICHMENT,BusyBox wget range conflict between CNA-style text and NVD enrichment; applet presence also unknown,EXCLUDED_SOURCE_CONFLICT,2169,2025-11-10T20:15:48.683

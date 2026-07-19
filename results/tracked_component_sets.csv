@@ -1,0 +1,27 @@
+canonical_component,tracked_all,tracked_userspace,component_class,selection_basis,firmware_release_count,version_count,advisory_count
+Avahi,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1818,12,19
+BusyBox,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2767,55,40
+Dropbear SSH,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1626,11,16
+Expat,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2244,21,61
+Linux kernel,true,false,kernel,"predefined alias/PURL/CPE-supported, security-relevant component family",2839,343,7354
+NTP,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1492,14,41
+OpenSSH,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1181,20,84
+OpenSSL,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",6761,116,274
+OpenVPN,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2056,16,15
+PPP,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2443,15,6
+SQLite,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2301,10,30
+Samba,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2584,5,122
+curl,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",3164,96,138
+dnsmasq,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2948,37,47
+hostapd,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1558,23,39
+iptables,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",3141,17,4
+libpcap,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1729,22,10
+libxml2,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2378,14,88
+lighttpd,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",977,35,30
+mbedTLS,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",647,33,51
+miniupnpd,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",1722,28,11
+nginx,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",581,11,0
+uClibc,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2000,19,5
+wolfSSL,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",544,7,76
+wpa_supplicant,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",2176,26,37
+zlib,true,true,userspace,"predefined alias/PURL/CPE-supported, security-relevant component family",3693,20,12

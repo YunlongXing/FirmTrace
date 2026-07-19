@@ -1,0 +1,8 @@
+step,question,yes,no
+1,branch/date/extraction comparable?,continue,UNKNOWN_NONCOMPARABLE
+2,later comparable release exists?,continue,RIGHT_CENSORED
+3,same component evidence available later?,continue,UNKNOWN_NONCOMPARABLE unless source-supported removal
+4,audited backport or removal evidence exists?,assign FULL_RANGE_EXIT if all old ranges covered,continue
+5,evaluate each old advisory range against later known version,compute old_remaining_set,UNKNOWN_NONCOMPARABLE
+6,old_remaining_set empty?,FULL_RANGE_EXIT,"PARTIAL_REMEDIATION if proper subset, otherwise STILL_ASSOCIATED"
+7,later release re-enters old range?,REINTRODUCTION_EVENT,terminal observed outcome

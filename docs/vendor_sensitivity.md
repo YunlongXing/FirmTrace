@@ -19,8 +19,8 @@ firmtrace vendor-sensitivity-artifact-run \
   --top-n 25
 ```
 
-For an evaluation-ready balanced sensitivity run, exclude vendors that are too
-small to support a meaningful per-vendor cap:
+For a paper-ready balanced sensitivity run, exclude vendors that are too small
+to support a meaningful per-vendor cap:
 
 ```bash
 firmtrace vendor-sensitivity-artifact-run \

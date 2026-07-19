@@ -1,0 +1,34 @@
+sample,stratum,sample_rows,inclusion_probability
+component_precision,Avahi::high::true,6,requires full sampling frame
+component_precision,BusyBox::high::true,26,requires full sampling frame
+component_precision,BusyBox::medium::true,3,requires full sampling frame
+component_precision,Dropbear SSH::high::true,8,requires full sampling frame
+component_precision,Expat::high::true,13,requires full sampling frame
+component_precision,Linux kernel::high::true,10,requires full sampling frame
+component_precision,Linux kernel::low::true,1,requires full sampling frame
+component_precision,Linux kernel::medium::true,19,requires full sampling frame
+component_precision,NTP::high::true,1,requires full sampling frame
+component_precision,NTP::medium::true,3,requires full sampling frame
+component_precision,OpenSSH::medium::true,4,requires full sampling frame
+component_precision,OpenSSL::high::true,16,requires full sampling frame
+component_precision,OpenSSL::medium::true,6,requires full sampling frame
+component_precision,OpenVPN::high::true,6,requires full sampling frame
+component_precision,PPP::high::true,19,requires full sampling frame
+component_precision,SQLite::high::true,1,requires full sampling frame
+component_precision,curl::high::true,14,requires full sampling frame
+component_precision,curl::medium::true,1,requires full sampling frame
+component_precision,dnsmasq::high::true,12,requires full sampling frame
+component_precision,hostapd::high::true,14,requires full sampling frame
+component_precision,iptables::high::true,10,requires full sampling frame
+component_precision,libpcap::high::true,17,requires full sampling frame
+component_precision,libpcap::medium::true,4,requires full sampling frame
+component_precision,libxml2::high::true,6,requires full sampling frame
+component_precision,lighttpd::high::true,12,requires full sampling frame
+component_precision,mbedTLS::high::true,4,requires full sampling frame
+component_precision,miniupnpd::high::true,14,requires full sampling frame
+component_precision,uClibc::high::true,8,requires full sampling frame
+component_precision,uClibc::medium::true,9,requires full sampling frame
+component_precision,wolfSSL::high::true,2,requires full sampling frame
+component_precision,wpa_supplicant::high::true,11,requires full sampling frame
+component_precision,wpa_supplicant::medium::true,8,requires full sampling frame
+component_precision,zlib::high::true,12,requires full sampling frame

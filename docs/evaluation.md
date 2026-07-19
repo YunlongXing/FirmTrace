@@ -119,9 +119,9 @@ PYTHONPATH=src python3 scripts/run_llm_annotation_batches.py vulnerability \
   --chunk-timeout-seconds 180
 ```
 
-The precision-oriented evaluation uses `CONFIRMED` mappings. Potential mappings
-are retained for sensitivity analysis but are not part of the default confirmed
-view.
+The precision-oriented paper pipeline uses `CONFIRMED` mappings. Potential
+mappings are retained for sensitivity analysis but are not the default headline
+numbers.
 
 ## Confirmed vs Potential Sensitivity
 

@@ -1,4 +1,0 @@
-stage,sample_rows,accepted,rejected,uncertain,precision,recall,notes
-Phase 3 component identification,300,287,13,0,0.9567,,LLM review of component name/version evidence.
-Phase 4 normalization,300,300,0,0,1.0000,1.0000,Top-1 canonical component/PURL/CPE normalization.
-Phase 5 vulnerability mapping,300,244,3,53,0.9958,1.0000,CVE affectedness mapping review; uncertain rows reported separately.

@@ -1,0 +1,12 @@
+parameter,value,role,basis
+package_metadata_weight,0.85,component evidence source weight,heuristic_pre_registered
+binary_version_string_weight,0.72,component evidence source weight,heuristic_pre_registered
+elf_metadata_weight,0.7,component evidence source weight,heuristic_pre_registered
+symbol_signature_weight,0.62,component evidence source weight,heuristic_pre_registered
+file_path_heuristic_weight,0.35,component evidence source weight,heuristic_pre_registered
+version_agreement_all_agree,1.0,A(h) agreement factor,heuristic_pre_registered
+version_agreement_no_version,0.72,A(h) agreement factor for name-only observations,heuristic_pre_registered
+version_conflict_floor,0.6,minimum A(h) when conflicting version evidence exists,heuristic_pre_registered
+fuzzy_alias_threshold,0.72,minimum token-normalized similarity for fuzzy aliases,heuristic_pre_registered
+version_mapping_requirement,known_normalized_version_required,advisory mapping eligibility,precision_policy
+primary_advisory_profile,RANGE_ONLY,RQ2/RQ3/RQ4 primary advisory semantics,revision4_policy

@@ -1,0 +1,10 @@
+audit_type,date_source_type,n,accepted,rejected,uncertain,blank,precision_estimate,conflict_rate
+product_key_comparability,,80,0,0,0,80,,0.0
+release_date,,6,0,0,0,6,,0.0
+release_date,download_url_date,3,0,0,0,3,,0.0
+release_date,existing_metadata,32,0,0,0,32,,0.0
+release_date,extracted_filename_date,6,0,0,0,6,,0.0
+release_date,extracted_release_note_text,7,0,0,0,7,,0.0
+release_date,extracted_text_date,4,0,0,0,4,,0.0
+release_date,netgear_zip_release_note_mtime,2,0,0,0,2,,0.0
+release_date,synology_download_last_modified,2,0,0,0,2,,0.0

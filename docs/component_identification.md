@@ -142,15 +142,15 @@ firmtrace component-input-manifest \
 ```
 
 The manifest generator reconstructs archived source paths from each Phase 2
-run's `extraction_root`. It supports both local roots such as
-`.../extracted/metadata_baseline/...` and large shared archive roots such as
-`/path/to/firmtrace_extracted/metadata_20plus_vendor_dated_selected_9k/...`.
+run's `extraction_root`. It supports both historical roots such as
+`.../extracted/metadata_baseline_v2_20260602/...` and large remote archive roots
+such as `/workspace/dragon/firmtrace_extracted/metadata_20plus_vendor_dated_selected_9k_20260701/...`.
 When using a shared archive disk, pass the archive root itself, for example:
 
 ```bash
 firmtrace component-input-manifest \
   --run-dir reports/extraction_runs/metadata_20plus_vendor_dated_selected_9k_20260701_cheap_shards/asus_0001 \
-  --archive-extracted-root /path/to/firmtrace_extracted \
+  --archive-extracted-root /workspace/dragon/firmtrace_extracted \
   --output-dir reports/component_manifests/metadata_20plus_selected9k_phase3 \
   --include-status FULL \
   --include-status PARTIAL \

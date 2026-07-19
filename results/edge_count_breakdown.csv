@@ -1,0 +1,8 @@
+edge_type,source_node,target_node,count,edge_key,parallel_edges_allowed,legacy_artifact_type,rq_dedup_level
+PRODUCES,Vendor,Product,1118,"vendor_id, product_id",no,produces,not used directly in RQ counts
+HAS_RELEASE,Product,FirmwareRelease,7158,"product_id, firmware_id",no,produces,firmware release record
+CONTAINS,FirmwareRelease,ComponentVersion,57370,"firmware_id, component_version_id, observation_path_id",yes,contains,firmware-component or firmware-component-version depending on RQ
+INSTANCE_OF,ComponentVersion,Component,14498,"component_version_id, component_id, observation_path_id",yes,reuses,deduplicated to component family for RQ1/RQ5
+MATCHES_ADVISORY,FirmwareRelease,Advisory,5886480,"firmware_id, advisory_id, component_version_id, mapping_source, affected_rule_id, provenance_path_id",yes,affected_by,"RQ2 collapses to firmware_id, advisory_id"
+FIRMWARE_ADVISORY_PAIR_INDEX,FirmwareRelease,Advisory,4333084,"firmware_id, advisory_id",no,firmware_cve_index_rows,primary RQ2 count table
+GRAPH_TOTAL,,,5966624,,,,

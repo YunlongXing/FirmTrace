@@ -1,0 +1,27 @@
+canonical_component,canonical_id,scope,component_class,selection_criterion,vendor_count,product_count,firmware_release_count,version_count,advisory_count
+Avahi,component:avahi,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,9,372,1818,12,19
+BusyBox,component:busybox,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,18,679,2767,55,40
+Dropbear SSH,component:dropbear,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,15,361,1626,11,16
+Expat,component:expat,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,516,2244,21,61
+Linux kernel,component:linux_kernel,tracked_family,kernel,predefined alias/PURL/CPE-supported family in the measurement pipeline,19,653,2839,343,7354
+NTP,component:ntp,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,380,1492,14,41
+OpenSSH,component:openssh,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,412,1181,20,84
+OpenSSL,component:openssl,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,21,999,6761,116,274
+OpenVPN,component:openvpn,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,12,474,2056,16,15
+PPP,component:ppp,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,15,605,2443,15,6
+SQLite,component:sqlite,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,485,2301,10,30
+Samba,component:samba,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,15,507,2584,5,122
+curl,component:curl,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,702,3164,96,138
+dnsmasq,component:dnsmasq,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,674,2948,37,47
+hostapd,component:hostapd,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,16,467,1558,23,39
+iptables,component:iptables,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,18,788,3141,17,4
+libpcap,component:libpcap,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,506,1729,22,10
+libxml2,component:libxml2,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,13,466,2378,14,88
+lighttpd,component:lighttpd,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,13,210,977,35,30
+mbedTLS,component:mbedtls,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,12,212,647,33,51
+miniupnpd,component:miniupnpd,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,13,489,1722,28,11
+nginx,component:nginx,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,7,230,581,11,0
+uClibc,component:uclibc,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,16,497,2000,19,5
+wolfSSL,component:wolfssl,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,5,90,544,7,76
+wpa_supplicant,component:wpa_supplicant,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,17,490,2176,26,37
+zlib,component:zlib,tracked_family,userspace,predefined alias/PURL/CPE-supported family in the measurement pipeline,20,815,3693,20,12

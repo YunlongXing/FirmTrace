@@ -1,0 +1,9 @@
+input_state,episode_action,post_disclosure_action
+same component and same known version,CONTINUE,retain annotation if advisory publication date has passed
+same component and different known version,BREAK_AND_START_NEW_VERSION_EPISODE,evaluate later range state
+unknown version,UNKNOWN_GAP,not directional evidence
+component not detected in FULL extraction,BREAK,not range exit unless source-supported removal exists
+component not detected in PARTIAL extraction,NON_COMPARABLE_GAP,not directional evidence
+same-day release without validated ordering,SAME_DAY_UNORDERED,no directional transition
+branch or hardware conflict,NON_COMPARABLE_GAP,excluded from transition search
+version disappears and later reappears,BREAK_THEN_NEW_EPISODE,reappearance is separate from original span

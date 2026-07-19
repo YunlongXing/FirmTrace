@@ -1,0 +1,6 @@
+outcome,definition
+FULLY_CLEAN,"A_old ∩ A_new is empty, or verified backport/removal evidence covers all old advisories"
+PARTIALLY_REMEDIATED,proper subset of A_old remains; not counted as demonstrably clean in primary profile
+STILL_ASSOCIATED,A_old remains matched by later known version state
+UNKNOWN_NONCOMPARABLE,branch/date/extraction/component evidence does not support comparison
+RIGHT_CENSORED,timeline ends before a demonstrably clean comparable release

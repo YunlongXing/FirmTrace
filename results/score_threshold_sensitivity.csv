@@ -1,0 +1,4 @@
+profile,component_score_threshold,component_rows,versioned_rows,rq1_top_component,rq2_top_association,rq3_p75_days,rq3_p90_days,publication_use
+low,0.35,not_recomputable_from_compact_artifact,not_recomputable_from_compact_artifact,OpenSSL expected; pending raw-score rerun,pending raw-score rerun,pending raw-score rerun,pending raw-score rerun,"sensitivity queue, not a reported result"
+medium_current,configured current profile,190605,51193,OpenSSL,CVE-2022-35252,193,692,primary reported profile
+high,0.80,not_recomputable_from_compact_artifact,not_recomputable_from_compact_artifact,pending raw-score rerun,pending raw-score rerun,pending raw-score rerun,pending raw-score rerun,"sensitivity queue, not a reported result"

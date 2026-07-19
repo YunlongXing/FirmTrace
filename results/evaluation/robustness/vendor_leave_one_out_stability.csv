@@ -1,3 +1,0 @@
-metric,baseline,stable_rows,total_rows,stability_pct,changed_rows
-top_component,OpenSSL,21,21,100.00,
-top_vulnerability,CVE-1999-0656,20,21,95.24,MikroTik

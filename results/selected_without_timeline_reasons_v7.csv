@@ -1,0 +1,6 @@
+reason,records
+direct_component_bearing_analyzed,5296
+extraction_status_omitted_in_compact_table,115
+materialized_but_no_direct_timeline_id,2401
+not_materialized_or_missing_sha,1188
+supplemental_merged_snapshot,1862

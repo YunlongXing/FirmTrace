@@ -1,0 +1,2 @@
+vulnerability_id,firmware_cve_rows,patch_delay_rows,primary_profile_action,allowed_usage
+CVE-1999-0656,2325,521,EXCLUDED,limitation or cleanup accounting only

@@ -12,6 +12,7 @@ from firmtrace.collection.download_runs import write_csv, write_json, write_json
 from firmtrace.collection.records import utc_now_iso
 from firmtrace.vulnerabilities.clients import VulnerabilitySourceBundle
 from firmtrace.vulnerabilities.mapper import VulnerabilityMapper
+from firmtrace.vulnerabilities.records import normalize_mapping_status
 from firmtrace.vulnerabilities.versioning import is_unknown_version
 
 
@@ -44,6 +45,17 @@ MAPPING_FIELDS = [
     "severity",
     "published_at",
     "mapped_at",
+    "version_match",
+    "dependency_conditions_json",
+    "build_conditions_json",
+    "runtime_conditions_json",
+    "platform_conditions_json",
+    "backport_status",
+    "mapping_source",
+    "mapping_source_snapshot",
+    "mapping_source_last_modified",
+    "mapping_reason",
+    "unresolved_conditions_json",
     "evidence_json",
     "metadata_json",
 ]
@@ -118,6 +130,7 @@ def map_vulnerability_run(
     skipped_unknown = [row for row in selected_rows if is_unknown_version(row.get("raw_version"))]
     mappable_rows = selected_rows if include_unknown_versions else [row for row in selected_rows if not is_unknown_version(row.get("raw_version"))]
     grouped = _group_rows(mappable_rows)
+    components_by_record = _components_by_record(selected_rows)
     query_items = list(grouped.items())
     if max_unique_queries is not None:
         query_items = query_items[:max_unique_queries]
@@ -140,13 +153,15 @@ def map_vulnerability_run(
             continue
         for row in rows:
             for mapping in mappings:
-                mapping_rows.append(_mapping_row(len(mapping_rows) + 1, row, mapping.to_dict()))
+                mapping_dict = mapping.to_dict()
+                mapping_dict = _apply_row_context(mapping_dict, components_by_record.get(str(row.get("record_id") or ""), []))
+                mapping_rows.append(_mapping_row(len(mapping_rows) + 1, row, mapping_dict))
 
     finished_at = utc_now_iso()
     vendor_rows = _vendor_coverage(selected_rows, mapping_rows)
     component_rows = _component_coverage(selected_rows, mapping_rows)
     top_vuln_rows = _top_vulnerabilities(mapping_rows)
-    status_counts = Counter(row["mapping_status"] for row in mapping_rows)
+    status_counts = Counter(normalize_mapping_status(row.get("mapping_status")) for row in mapping_rows)
     summary = {
         "name": name,
         "generated_at": finished_at,
@@ -290,9 +305,90 @@ def _mapping_row(index: int, row: Dict[str, Any], mapping: Dict[str, Any]) -> Di
         "severity": mapping.get("severity") or "",
         "published_at": mapping.get("published_at") or "",
         "mapped_at": mapping.get("mapped_at") or "",
+        "version_match": mapping.get("version_match"),
+        "dependency_conditions_json": json.dumps(mapping.get("dependency_conditions") or {}, sort_keys=True),
+        "build_conditions_json": json.dumps(mapping.get("build_conditions") or {}, sort_keys=True),
+        "runtime_conditions_json": json.dumps(mapping.get("runtime_conditions") or {}, sort_keys=True),
+        "platform_conditions_json": json.dumps(mapping.get("platform_conditions") or {}, sort_keys=True),
+        "backport_status": mapping.get("backport_status") or "unknown",
+        "mapping_source": mapping.get("mapping_source") or "",
+        "mapping_source_snapshot": mapping.get("mapping_source_snapshot") or "",
+        "mapping_source_last_modified": mapping.get("mapping_source_last_modified") or "",
+        "mapping_reason": mapping.get("mapping_reason") or "",
+        "unresolved_conditions_json": json.dumps(mapping.get("unresolved_conditions") or [], sort_keys=True),
         "evidence_json": json.dumps(mapping.get("evidence") or [], sort_keys=True),
         "metadata_json": json.dumps(mapping.get("metadata") or {}, sort_keys=True),
     }
+
+
+def _components_by_record(rows: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    output: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        record_id = str(row.get("record_id") or "")
+        if record_id:
+            output[record_id].append(row)
+    return output
+
+
+def _apply_row_context(mapping: Dict[str, Any], record_components: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    if str(mapping.get("vulnerability_id") or "").upper() != "CVE-2025-0725":
+        return mapping
+    if str(mapping.get("canonical_component") or "").casefold() != "curl":
+        return mapping
+    dependency = _zlib_dependency_status(record_components)
+    output = dict(mapping)
+    dependency_conditions = dict(output.get("dependency_conditions") or {})
+    dependency_conditions["zlib"] = dependency
+    runtime_conditions = dict(output.get("runtime_conditions") or {})
+    runtime_conditions.setdefault(
+        "automatic_gzip_decompression_path",
+        {
+            "required": "CURLOPT_ACCEPT_ENCODING or equivalent automatic gzip decoding",
+            "observed": "unknown",
+            "status": "UNKNOWN",
+        },
+    )
+    unresolved = set(output.get("unresolved_conditions") or [])
+    unresolved.add("runtime_condition_unresolved")
+    if dependency["status"] == "UNKNOWN":
+        unresolved.add("dependency_component_unresolved")
+        output["mapping_status"] = "CONTEXT_UNKNOWN"
+    elif dependency["status"] == "FALSE":
+        unresolved.discard("dependency_component_unresolved")
+        output["mapping_status"] = "CONTEXT_INCOMPATIBLE"
+        output["confidence"] = min(float(output.get("confidence") or 0.0), 0.72)
+        output["mapping_reason"] = (
+            "curl version matches advisory range, but the observed zlib version does not satisfy the advisory condition"
+        )
+    elif dependency["status"] == "TRUE":
+        unresolved.discard("dependency_component_unresolved")
+        output["mapping_status"] = "CONTEXT_UNKNOWN"
+        output["mapping_reason"] = (
+            "curl and zlib versions satisfy statically checkable advisory conditions; runtime condition remains unresolved"
+        )
+    output["dependency_conditions"] = dependency_conditions
+    output["runtime_conditions"] = runtime_conditions
+    output["unresolved_conditions"] = sorted(unresolved)
+    return output
+
+
+def _zlib_dependency_status(record_components: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    from firmtrace.vulnerabilities.versioning import compare_versions, is_unknown_version
+
+    versions = [
+        str(row.get("raw_version") or row.get("version") or "")
+        for row in record_components
+        if str(row.get("canonical_component") or row.get("component_name") or row.get("raw_name") or "").casefold()
+        == "zlib"
+    ]
+    if not versions:
+        return {"required": "<= 1.2.0.3", "observed": "missing", "status": "UNKNOWN"}
+    known = [version for version in versions if not is_unknown_version(version)]
+    if not known:
+        return {"required": "<= 1.2.0.3", "observed": ",".join(sorted(set(versions))), "status": "UNKNOWN"}
+    if any(compare_versions(version, "1.2.0.3") <= 0 for version in known):
+        return {"required": "<= 1.2.0.3", "observed": ",".join(sorted(set(known))), "status": "TRUE"}
+    return {"required": "<= 1.2.0.3", "observed": ",".join(sorted(set(known))), "status": "FALSE"}
 
 
 def _query_component_row(key: Tuple[str, str, str, str], rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
@@ -333,8 +429,9 @@ def _vendor_coverage(selected_rows: Iterable[Dict[str, Any]], mapping_rows: Iter
     vuln_sets: Dict[str, set[str]] = defaultdict(set)
     for row in mapping_rows:
         vendor = str(row.get("vendor") or "UNKNOWN")
+        status = normalize_mapping_status(row.get("mapping_status"))
         by_vendor[vendor]["mapping_rows"] += 1
-        by_vendor[vendor][f"{str(row.get('mapping_status') or '').casefold()}_rows"] += 1
+        by_vendor[vendor][f"{status.casefold()}_rows"] += 1
         vuln_sets[vendor].add(str(row.get("vulnerability_id") or ""))
     return [
         {
@@ -342,8 +439,17 @@ def _vendor_coverage(selected_rows: Iterable[Dict[str, Any]], mapping_rows: Iter
             "selected_rows": values["selected_rows"],
             "unknown_version_rows": values["unknown_version_rows"],
             "mapping_rows": values["mapping_rows"],
-            "confirmed_rows": values["confirmed_rows"],
-            "potential_rows": values["potential_rows"],
+            "skipped_rows": values["skipped_rows"],
+            "ambiguous_identity_rows": values["ambiguous_identity_rows"],
+            "version_range_match_rows": values["version_range_match_rows"],
+            "context_unknown_rows": values["context_unknown_rows"],
+            "context_incompatible_rows": values["context_incompatible_rows"],
+            "context_compatible_rows": values["context_compatible_rows"],
+            "validated_exposure_rows": values["validated_exposure_rows"],
+            "validated_not_affected_rows": values["validated_not_affected_rows"],
+            "configuration_related_rows": values["configuration_related_rows"],
+            "confirmed_rows": values["version_range_match_rows"],
+            "potential_rows": values["ambiguous_identity_rows"],
             "unique_vulnerabilities": len(vuln_sets[vendor]),
             "mapping_rate": _ratio(values["mapping_rows"], values["selected_rows"]),
         }
@@ -361,8 +467,9 @@ def _component_coverage(selected_rows: Iterable[Dict[str, Any]], mapping_rows: I
     vuln_sets: Dict[str, set[str]] = defaultdict(set)
     for row in mapping_rows:
         component = str(row.get("canonical_component") or "UNKNOWN")
+        status = normalize_mapping_status(row.get("mapping_status"))
         by_component[component]["mapping_rows"] += 1
-        by_component[component][f"{str(row.get('mapping_status') or '').casefold()}_rows"] += 1
+        by_component[component][f"{status.casefold()}_rows"] += 1
         vuln_sets[component].add(str(row.get("vulnerability_id") or ""))
     return [
         {
@@ -370,8 +477,17 @@ def _component_coverage(selected_rows: Iterable[Dict[str, Any]], mapping_rows: I
             "selected_rows": values["selected_rows"],
             "unknown_version_rows": values["unknown_version_rows"],
             "mapping_rows": values["mapping_rows"],
-            "confirmed_rows": values["confirmed_rows"],
-            "potential_rows": values["potential_rows"],
+            "skipped_rows": values["skipped_rows"],
+            "ambiguous_identity_rows": values["ambiguous_identity_rows"],
+            "version_range_match_rows": values["version_range_match_rows"],
+            "context_unknown_rows": values["context_unknown_rows"],
+            "context_incompatible_rows": values["context_incompatible_rows"],
+            "context_compatible_rows": values["context_compatible_rows"],
+            "validated_exposure_rows": values["validated_exposure_rows"],
+            "validated_not_affected_rows": values["validated_not_affected_rows"],
+            "configuration_related_rows": values["configuration_related_rows"],
+            "confirmed_rows": values["version_range_match_rows"],
+            "potential_rows": values["ambiguous_identity_rows"],
             "unique_vulnerabilities": len(vuln_sets[component]),
             "mapping_rate": _ratio(values["mapping_rows"], values["selected_rows"]),
         }
@@ -386,8 +502,9 @@ def _top_vulnerabilities(rows: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]
     component_sets: Dict[str, set[str]] = defaultdict(set)
     for row in rows:
         vuln = str(row.get("vulnerability_id") or "")
+        status = normalize_mapping_status(row.get("mapping_status"))
         grouped[vuln]["mapping_rows"] += 1
-        grouped[vuln][f"{str(row.get('mapping_status') or '').casefold()}_rows"] += 1
+        grouped[vuln][f"{status.casefold()}_rows"] += 1
         firmware_sets[vuln].add(str(row.get("record_id") or ""))
         vendor_sets[vuln].add(str(row.get("vendor") or "UNKNOWN"))
         component_sets[vuln].add(str(row.get("canonical_component") or ""))
@@ -397,8 +514,17 @@ def _top_vulnerabilities(rows: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]
             {
                 "vulnerability_id": vuln,
                 "mapping_rows": values["mapping_rows"],
-                "confirmed_rows": values["confirmed_rows"],
-                "potential_rows": values["potential_rows"],
+                "skipped_rows": values["skipped_rows"],
+                "ambiguous_identity_rows": values["ambiguous_identity_rows"],
+                "version_range_match_rows": values["version_range_match_rows"],
+                "context_unknown_rows": values["context_unknown_rows"],
+                "context_incompatible_rows": values["context_incompatible_rows"],
+                "context_compatible_rows": values["context_compatible_rows"],
+                "validated_exposure_rows": values["validated_exposure_rows"],
+                "validated_not_affected_rows": values["validated_not_affected_rows"],
+                "configuration_related_rows": values["configuration_related_rows"],
+                "confirmed_rows": values["version_range_match_rows"],
+                "potential_rows": values["ambiguous_identity_rows"],
                 "firmware_count": len(firmware_sets[vuln]),
                 "vendor_count": len(vendor_sets[vuln]),
                 "component_count": len(component_sets[vuln]),

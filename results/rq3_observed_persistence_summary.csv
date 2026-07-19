@@ -1,0 +1,13 @@
+metric,value,interpretation
+episode_count,10584,contiguous product-component-version episodes
+median_observed_persistence_days,0.0,ordinary median over observed lower-bound spans
+p75_observed_persistence_days,193,ordinary p75 over observed lower-bound spans
+p90_observed_persistence_days,692,ordinary p90 over observed lower-bound spans
+singleton_episode_count,5149,episodes observed in one matching release
+singleton_episode_share,0.4865,share of episodes with zero observed span due to one matching release
+left_censored_count,7270,episode starts at first observed product-key release
+right_censored_count,7472,episode ends at last observed product-key release
+episodes_with_at_least_2_matching_releases,5435,episodes spanning at least two matching release records
+episodes_ge_1_year,1921,observed lower-bound span at least one year
+episodes_ge_2_years,977,observed lower-bound span at least two years
+episodes_ge_4_years,310,observed lower-bound span at least four years

@@ -1,0 +1,4 @@
+profile,episode_count,median_lower_bound_days,p75_days,p90_days,episodes_ge_1y,episodes_ge_2y,episodes_ge_4y
+ALL_DATED,10584,0,193,692,1921,977,310
+HIGH_CONFIDENCE,not_recomputed_from_compact_artifact,,,,,,
+VENDOR_PUBLISHED_ONLY,not_recomputed_from_compact_artifact,,,,,,

@@ -1,0 +1,7 @@
+metric,full_longitudinal,single_current_release,interpretation
+release_records_with_advisory_rows,5891,899,single-current-release drops historical release records
+firmware_advisory_pairs,4333084,916784,deduplicated compact firmware-advisory rows
+top_advisory_full,CVE-2023-5678,CVE-2026-1965,top advisory changes when restricted to latest comparable releases
+top10_overlap,0,10,overlap between full-history and single-current-release top-10 advisories
+product_component_version_episodes,10584,not_observable,requires release history
+demonstrably_clean_transitions,1270,not_observable,requires later comparable release

@@ -10,11 +10,11 @@ def test_component_manifest_infers_archive_prefix_and_samples_by_vendor(tmp_path
     asus_run = tmp_path / "reports" / "extraction_runs" / "asus_200"
     tplink_run = tmp_path / "reports" / "extraction_runs" / "tp_link_500"
     asus_extraction_root = (
-        "/srv/firmtrace_experiments/extracted/"
+        "/home/dragon/firmtrace_experiments/extracted/"
         "metadata_baseline_v2_20260602/vendor_batches_20260603/asus_200"
     )
     tplink_extraction_root = (
-        "/srv/firmtrace_experiments/extracted/"
+        "/home/dragon/firmtrace_experiments/extracted/"
         "metadata_baseline_v2_20260602/vendor_batches_20260603/tp_link_500"
     )
     _write_run(
@@ -62,7 +62,7 @@ def test_component_manifest_supports_firmtrace_extracted_archive_root(tmp_path):
     archive_root = tmp_path / "archive" / "firmtrace_extracted"
     run_dir = tmp_path / "reports" / "extraction_runs" / "selected_9k" / "asus_0001"
     extraction_root = (
-        "/srv/firmtrace_extracted/"
+        "/workspace/dragon/firmtrace_extracted/"
         "metadata_20plus_vendor_dated_selected_9k_20260701/cheap_shards/asus_0001"
     )
     _write_run(run_dir, extraction_root, [_result_row("asus_1", "ASUS", extraction_root, "FULL")])
@@ -93,7 +93,7 @@ def test_run_component_identification_manifest_outputs_coverage(tmp_path):
     archive_root = tmp_path / "archive" / "metadata_baseline_v2_20260602" / "extracted"
     run_dir = tmp_path / "reports" / "extraction_runs" / "pilot"
     extraction_root = (
-        "/srv/firmtrace_experiments/extracted/"
+        "/home/dragon/firmtrace_experiments/extracted/"
         "metadata_baseline_v2_20260602/vendor_batches_20260603/pilot"
     )
     _write_run(
@@ -132,7 +132,7 @@ def test_cli_component_manifest_and_runner(tmp_path, capsys):
     archive_root = tmp_path / "archive" / "metadata_baseline_v2_20260602" / "extracted"
     run_dir = tmp_path / "reports" / "extraction_runs" / "pilot"
     extraction_root = (
-        "/srv/firmtrace_experiments/extracted/"
+        "/home/dragon/firmtrace_experiments/extracted/"
         "metadata_baseline_v2_20260602/vendor_batches_20260603/pilot"
     )
     _write_run(run_dir, extraction_root, [_result_row("asus_1", "ASUS", extraction_root, "FULL")])

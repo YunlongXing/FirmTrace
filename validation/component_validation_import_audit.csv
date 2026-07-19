@@ -1,0 +1,4 @@
+table,rows,human_label_counts,human_confidence_counts
+component_precision_review_results,300,"{""ACCEPT"":270,""UNCERTAIN"":30}","{""MEDIUM"":133,""HIGH"":137,""LOW"":30}"
+component_recall_review_results,120,"{""ACCEPT"":100,""UNCERTAIN"":20}","{""HIGH"":72,""MEDIUM"":43,""LOW"":5}"
+rq2_condition_review_results,20,"{""RANGE_ONLY_OK"":20}","{""MEDIUM"":18,""LOW"":2}"

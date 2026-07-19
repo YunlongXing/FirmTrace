@@ -1,0 +1,2 @@
+vulnerability_id,range_candidate_firmware_records,dependency_condition,runtime_condition,condition_true_records,condition_false_records,condition_unknown_records,condition_not_observable_records,primary_profile_action
+CVE-2025-0725,2675,zlib <= 1.2.0.3,automatic gzip decompression path,0,,2675,,EXCLUDED_FROM_HEADLINE; negative methodological case only

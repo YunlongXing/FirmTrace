@@ -1,0 +1,3 @@
+check,count
+failed_unique_nvd_queries_after_retry,0
+affected_normalized_rows_after_retry,0

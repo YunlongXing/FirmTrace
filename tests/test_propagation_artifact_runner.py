@@ -84,7 +84,7 @@ def test_propagation_artifact_runner_builds_temporal_graph_outputs(tmp_path):
     assert stats["node_types"]["Vendor"] == 1
     assert stats["node_types"]["Firmware"] == 3
     assert stats["node_types"]["CVE"] == 1
-    assert stats["edge_types"]["affected_by"] >= 4
+    assert stats["edge_types"]["matches_advisory"] >= 4
     assert (tmp_path / "out" / "neo4j" / "nodes.csv").exists()
     assert (tmp_path / "out" / "propagation_graph_node_link.json").exists()
 

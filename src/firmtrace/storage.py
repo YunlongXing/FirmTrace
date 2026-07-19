@@ -31,7 +31,7 @@ from firmtrace.extraction.records import ExtractionResult
 from firmtrace.extraction.stats import success_rate
 from firmtrace.normalization.records import NormalizedComponent
 from firmtrace.timelines.records import FirmwareTimeline
-from firmtrace.vulnerabilities.records import VulnerabilityMapping
+from firmtrace.vulnerabilities.records import VulnerabilityMapping, normalize_mapping_status
 
 Base = declarative_base()
 
@@ -236,6 +236,17 @@ class VulnerabilityMappingORM(Base):
     severity = Column(String, index=True)
     published_at = Column(String, index=True)
     mapped_at = Column(String, nullable=False, index=True)
+    version_match = Column(Integer)
+    dependency_conditions = Column(JSON, nullable=False, default=dict)
+    build_conditions = Column(JSON, nullable=False, default=dict)
+    runtime_conditions = Column(JSON, nullable=False, default=dict)
+    platform_conditions = Column(JSON, nullable=False, default=dict)
+    backport_status = Column(String, nullable=False, default="unknown", index=True)
+    mapping_source = Column(String, index=True)
+    mapping_source_snapshot = Column(String)
+    mapping_source_last_modified = Column(String)
+    mapping_reason = Column(Text)
+    unresolved_conditions = Column(JSON, nullable=False, default=list)
     metadata_json = Column("metadata", JSON, nullable=False, default=dict)
 
     normalized_component = relationship("NormalizedComponentORM")
@@ -655,7 +666,7 @@ class FirmwareRepository:
                 VulnerabilityMappingORM.vulnerability_id,
             )
             if mapping_status:
-                query = query.where(VulnerabilityMappingORM.mapping_status == mapping_status)
+                query = query.where(VulnerabilityMappingORM.mapping_status.in_(_status_query_values(mapping_status)))
             if vulnerability_id:
                 query = query.where(VulnerabilityMappingORM.vulnerability_id == vulnerability_id)
             if canonical_id:
@@ -744,7 +755,7 @@ class FirmwareRepository:
                 )
             )
             if mapping_status:
-                query = query.where(VulnerabilityMappingORM.mapping_status == mapping_status)
+                query = query.where(VulnerabilityMappingORM.mapping_status.in_(_status_query_values(mapping_status)))
             if vendor:
                 query = query.where(FirmwareRecordORM.vendor == vendor)
             if product:
@@ -1039,7 +1050,7 @@ def _new_vulnerability_mapping_row(
         cpe=result.cpe,
         component_confidence=result.component_confidence,
         vulnerability_id=result.vulnerability_id,
-        mapping_status=result.mapping_status,
+        mapping_status=normalize_mapping_status(result.mapping_status),
         match_method=result.match_method,
         confidence=result.confidence,
         evidence=[item.to_dict() for item in result.evidence],
@@ -1049,8 +1060,29 @@ def _new_vulnerability_mapping_row(
         severity=result.severity,
         published_at=result.published_at,
         mapped_at=result.mapped_at,
+        version_match=None if result.version_match is None else 1 if result.version_match else 0,
+        dependency_conditions=result.dependency_conditions,
+        build_conditions=result.build_conditions,
+        runtime_conditions=result.runtime_conditions,
+        platform_conditions=result.platform_conditions,
+        backport_status=result.backport_status,
+        mapping_source=result.mapping_source,
+        mapping_source_snapshot=result.mapping_source_snapshot,
+        mapping_source_last_modified=result.mapping_source_last_modified,
+        mapping_reason=result.mapping_reason,
+        unresolved_conditions=result.unresolved_conditions,
         metadata_json=result.metadata,
     )
+
+
+def _status_query_values(mapping_status: str) -> List[str]:
+    normalized = normalize_mapping_status(mapping_status)
+    values = {normalized, mapping_status}
+    if normalized == "VERSION_RANGE_MATCH":
+        values.add("CONFIRMED")
+    if normalized == "AMBIGUOUS":
+        values.add("POTENTIAL")
+    return sorted(values)
 
 
 def _new_firmware_timeline_row(timeline_id: str, timeline: FirmwareTimeline) -> FirmwareTimelineORM:
@@ -1205,6 +1237,17 @@ def _vulnerability_mapping_row_to_dict(row: VulnerabilityMappingORM) -> Dict[str
         "severity": row.severity,
         "published_at": row.published_at,
         "mapped_at": row.mapped_at,
+        "version_match": None if row.version_match is None else bool(row.version_match),
+        "dependency_conditions": row.dependency_conditions,
+        "build_conditions": row.build_conditions,
+        "runtime_conditions": row.runtime_conditions,
+        "platform_conditions": row.platform_conditions,
+        "backport_status": row.backport_status,
+        "mapping_source": row.mapping_source,
+        "mapping_source_snapshot": row.mapping_source_snapshot,
+        "mapping_source_last_modified": row.mapping_source_last_modified,
+        "mapping_reason": row.mapping_reason,
+        "unresolved_conditions": row.unresolved_conditions,
         "metadata": row.metadata_json,
     }
 

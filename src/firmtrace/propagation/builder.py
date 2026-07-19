@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any, Dict, Iterable, Optional
 import networkx as nx
 
 from firmtrace.propagation.graph import (
-    EDGE_AFFECTED_BY,
+    EDGE_MATCHES_ADVISORY,
     EDGE_CONTAINS,
     EDGE_PRODUCES,
     EDGE_REUSES,
@@ -236,7 +236,7 @@ class PropagationGraphBuilder:
             graph,
             component_version_id,
             cve_id,
-            EDGE_AFFECTED_BY,
+            EDGE_MATCHES_ADVISORY,
             confidence=row.get("confidence", 0.0),
             mapping_ids_set=[row.get("mapping_id")],
             mapping_statuses_set=[row.get("mapping_status")],
@@ -252,7 +252,7 @@ class PropagationGraphBuilder:
             graph,
             firmware_id,
             cve_id,
-            EDGE_AFFECTED_BY,
+            EDGE_MATCHES_ADVISORY,
             confidence=row.get("confidence", 0.0),
             components_set=[row["canonical_component"]],
             component_versions_set=[version],

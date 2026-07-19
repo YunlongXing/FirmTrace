@@ -1,0 +1,4 @@
+profile,included_rows,interpretation
+RANGE_ONLY,6320570,primary evaluated profile: component/version intersects an advisory affected-version range
+STATIC_CONTEXT_CHECKED,0,"schema retained, but no nonzero evaluated subset is claimed in revision6"
+VALIDATED_EXPOSURE,0,not claimed; would require source/vendor/binary-path/dynamic evidence beyond range matching

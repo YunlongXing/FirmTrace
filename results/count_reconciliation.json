@@ -1,0 +1,27 @@
+{
+  "advisory_edge_name_revision3": "MATCHES_ADVISORY",
+  "firmware_cve_index_rows": 4333084,
+  "graph_edge_sum_matches_total": true,
+  "graph_edge_type_sum": 5966624,
+  "graph_edge_types": {
+    "affected_by": 5886480,
+    "contains": 57370,
+    "produces": 8276,
+    "reuses": 14498
+  },
+  "graph_edges_total": 5966624,
+  "graph_node_types": {
+    "CVE": 8579,
+    "Component": 26,
+    "ComponentVersion": 1026,
+    "Firmware": 7158,
+    "Product": 1118,
+    "Vendor": 21
+  },
+  "graph_nodes_total": 17928,
+  "legacy_advisory_edge_name_in_source_artifact": "affected_by",
+  "legacy_ambiguous_rows": 1807680,
+  "legacy_version_range_rows": 6320570,
+  "mapping_rows_total": 8128250,
+  "mapping_to_edge_note": "Mapping rows preserve per-evidence rows; graph edges aggregate by graph endpoints and edge type. Full normalized_id-level fanout requires full mapping JSONL."
+}

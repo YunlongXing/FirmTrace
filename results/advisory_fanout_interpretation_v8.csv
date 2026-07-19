@@ -1,0 +1,5 @@
+finding,value,interpretation
+firmware_release_p99,2568,high-tail firmware-advisory pair fanout at the release unit used by RQ2
+dominant_component,Linux kernel,kernel advisories dominate advisory-pair fanout and must be separated from userspace footprint claims
+dominant_component_share,82.9,share of firmware-advisory pairs attributed to the dominant component
+publication_claim_boundary,range-only association,"large fanout is not interpreted as reachability, exploitability, or deployed-device status"

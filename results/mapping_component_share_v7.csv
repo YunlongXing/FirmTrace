@@ -1,0 +1,5 @@
+canonical_component,firmware_advisory_pairs,share_percent,unique_component_versions
+Linux kernel,3601406,82.9,131
+OpenSSL,283252,6.5,84
+curl,166998,3.8,88
+BusyBox,45407,1.0,50

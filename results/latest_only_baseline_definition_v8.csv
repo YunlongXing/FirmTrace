@@ -1,0 +1,6 @@
+field,value,interpretation
+baseline_unit,most recent dated firmware release per product key,approximates a one-time scanner over current public releases
+included,899,current releases that have range-only advisory rows
+full_history_comparator,5891,all dated release records with advisory rows
+temporal_limitation,episodes and range exits are undefined,single-current-release data lacks earlier and later releases needed for temporal state changes
+claim_guard,not a vendor range-exit baseline,"single-current-release comparison measures information loss, not patch quality"

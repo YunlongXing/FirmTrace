@@ -1,0 +1,27 @@
+canonical_component,vendor_count,firmware_release_count,known_version_count,unknown_version_present,scope
+OpenSSL,21,6761,115,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+zlib,20,3693,19,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+Linux kernel,19,2839,343,False,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+iptables,18,3141,16,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+BusyBox,18,2767,54,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+curl,17,3164,95,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+dnsmasq,17,2948,36,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+SQLite,17,2301,9,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+Expat,17,2244,20,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+wpa_supplicant,17,2176,25,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+libpcap,17,1729,21,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+NTP,17,1492,13,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+OpenSSH,17,1181,19,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+uClibc,16,2000,18,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+hostapd,16,1558,22,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+Samba,15,2584,4,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+PPP,15,2443,14,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+Dropbear SSH,15,1626,10,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+libxml2,13,2378,13,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+miniupnpd,13,1722,27,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+lighttpd,13,977,34,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+OpenVPN,12,2056,15,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+mbedTLS,12,647,32,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+Avahi,9,1818,11,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+nginx,7,581,10,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations
+wolfSSL,5,544,6,True,component-family summary; exact per-version vendor reuse requires row-level component-version observations

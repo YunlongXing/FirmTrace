@@ -1,0 +1,6 @@
+object,value,meaning
+graph_type,property multigraph projection,"parallel provenance-path edges are preserved for CONTAINS, INSTANCE_OF, and MATCHES_ADVISORY"
+unknown_version_node,no,unknown-version component rows are retained for reuse but are not ComponentVersion advisory nodes
+provenance_path,edge property / parallel edge key,path/source/rule keys explain counts greater than global node counts
+RQ1_denominator,unique firmware-component presence,not graph MATCHES_ADVISORY edge count
+RQ2_denominator,unique firmware-advisory pair,deduplicated from graph provenance paths

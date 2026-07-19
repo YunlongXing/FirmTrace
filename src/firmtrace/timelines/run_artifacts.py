@@ -13,14 +13,21 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from firmtrace.collection.download_runs import write_csv, write_json, write_jsonl
 from firmtrace.collection.records import utc_now_iso
 from firmtrace.timelines.builder import FirmwareTimelineBuilder
-from firmtrace.vulnerabilities.records import VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL
+from firmtrace.vulnerabilities.records import mapping_status_set, normalize_mapping_status
 from firmtrace.vulnerabilities.versioning import is_unknown_version
 
-PATCHED_CLEAN_VERSION = "PATCHED_CLEAN_VERSION"
-PATCHED_REMOVED_COMPONENT = "PATCHED_REMOVED_COMPONENT"
+CLEAN_VERSION_TRANSITION = "CLEAN_VERSION_TRANSITION"
+CLEAN_BACKPORT_EVIDENCE = "CLEAN_BACKPORT_EVIDENCE"
+UNKNOWN_TRANSITION_COMPONENT_ABSENT = "UNKNOWN_TRANSITION_COMPONENT_ABSENT"
+UNKNOWN_TRANSITION_PARTIAL_EXTRACTION = "UNKNOWN_TRANSITION_PARTIAL_EXTRACTION"
+UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN = "UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN"
 PATCHED_UNKNOWN_DATE = "PATCHED_UNKNOWN_DATE"
-UNKNOWN_VERSION_AFTER_AFFECTED = "UNKNOWN_VERSION_AFTER_AFFECTED"
-UNPATCHED = "UNPATCHED"
+RIGHT_CENSORED_NO_CLEAN = "RIGHT_CENSORED_NO_CLEAN"
+
+PATCHED_CLEAN_VERSION = CLEAN_VERSION_TRANSITION
+PATCHED_REMOVED_COMPONENT = UNKNOWN_TRANSITION_COMPONENT_ABSENT
+UNKNOWN_VERSION_AFTER_AFFECTED = UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN
+UNPATCHED = RIGHT_CENSORED_NO_CLEAN
 
 TIMELINE_RELEASE_FIELDS = [
     "timeline_key",
@@ -147,6 +154,15 @@ PATCH_DELAY_FIELDS = [
     "patch_delay_days",
     "published_patch_delay_days",
     "published_patch_delay_basis",
+    "vulnerability_age_at_introduction_days",
+    "first_post_disclosure_affected_record_id",
+    "first_post_disclosure_affected_release_date",
+    "observed_remediation_latency_days",
+    "disclosure_to_clean_interval_days",
+    "disclosure_to_clean_basis",
+    "is_right_censored",
+    "transition_status",
+    "clean_transition_type",
     "affected_firmware_count",
     "affected_versions",
     "max_mapping_confidence",
@@ -439,16 +455,7 @@ def _resolve_mapping_path(
 
 
 def _normalize_mapping_statuses(statuses: Optional[Sequence[str]]) -> set[str]:
-    if not statuses:
-        return {VULNERABILITY_CONFIRMED}
-    normalized = {str(status).upper() for status in statuses}
-    if "ALL" in normalized:
-        return {VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL}
-    allowed = {VULNERABILITY_CONFIRMED, VULNERABILITY_POTENTIAL}
-    unknown = normalized - allowed
-    if unknown:
-        raise ValueError(f"unknown mapping status: {sorted(unknown)}")
-    return normalized
+    return mapping_status_set(statuses)
 
 
 def _load_jsonl(path: Path) -> List[Dict[str, Any]]:
@@ -531,7 +538,7 @@ def _load_vulnerability_rows(
     selected = []
     seen = set()
     for row in _load_jsonl(mapping_path):
-        if str(row.get("mapping_status") or "").upper() not in statuses:
+        if normalize_mapping_status(row.get("mapping_status")) not in statuses:
             continue
         try:
             confidence = float(row.get("confidence") or 0.0)
@@ -607,9 +614,21 @@ def _build_vulnerability_timing_rows(
             "published_at": _earliest_date(row.get("published_at") for row in group),
             "kev": any(_truthy(row.get("kev")) for row in group),
         }
+        first_post_disclosure = _first_post_disclosure_affected_release(
+            releases=releases,
+            affected_indexes=affected_indexes,
+            published_at=base["published_at"],
+        )
+        base.update(
+            {
+                "vulnerability_age_at_introduction_days": _days_between(base.get("published_at"), base.get("first_seen")),
+                "first_post_disclosure_affected_record_id": first_post_disclosure.get("record_id") if first_post_disclosure else "",
+                "first_post_disclosure_affected_release_date": first_post_disclosure.get("release_date") if first_post_disclosure else None,
+            }
+        )
         survival_rows.append(
             {
-                **base,
+                **_select_fields(base, VULNERABILITY_SURVIVAL_FIELDS),
                 "mapping_statuses": json.dumps(_unique_text(row.get("mapping_status") for row in group), sort_keys=True),
                 "survival_days": _days_between(base["first_seen"], base["last_seen"]),
                 "still_present_latest": bool(latest_release and latest_release["record_id"] in affected_record_ids),
@@ -660,20 +679,20 @@ def _first_clean_release_after(
         if version is None:
             return {
                 "release": release,
-                "status": PATCHED_REMOVED_COMPONENT,
-                "basis": "component_absent_after_affected_release",
+                "status": UNKNOWN_TRANSITION_COMPONENT_ABSENT,
+                "basis": "component_absent_after_affected_release_not_demonstrably_clean",
                 "clean_component_version": "",
             }
         if is_unknown_version(version):
             return {
                 "release": release,
-                "status": UNKNOWN_VERSION_AFTER_AFFECTED,
+                "status": UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN,
                 "basis": "component_present_with_unknown_version_after_affected_release",
                 "clean_component_version": version,
             }
         return {
             "release": release,
-            "status": PATCHED_CLEAN_VERSION,
+            "status": CLEAN_VERSION_TRANSITION,
             "basis": "component_version_present_without_selected_vulnerability_mapping",
             "clean_component_version": version,
         }
@@ -684,7 +703,7 @@ def _patch_delay_row(base: Dict[str, Any], clean: Optional[Dict[str, Any]]) -> D
     row = {
         **base,
         "patch_status": UNPATCHED,
-        "patch_basis": "no_later_clean_release_observed",
+        "patch_basis": "no_demonstrably_clean_release_observed",
         "first_clean_record_id": "",
         "first_clean_firmware_version": "",
         "first_clean_release_date": None,
@@ -695,6 +714,15 @@ def _patch_delay_row(base: Dict[str, Any], clean: Optional[Dict[str, Any]]) -> D
         "patch_delay_days": None,
         "published_patch_delay_days": None,
         "published_patch_delay_basis": "missing_clean_release_date",
+        "vulnerability_age_at_introduction_days": base.get("vulnerability_age_at_introduction_days"),
+        "first_post_disclosure_affected_record_id": base.get("first_post_disclosure_affected_record_id") or "",
+        "first_post_disclosure_affected_release_date": base.get("first_post_disclosure_affected_release_date"),
+        "observed_remediation_latency_days": None,
+        "disclosure_to_clean_interval_days": None,
+        "disclosure_to_clean_basis": "no_demonstrably_clean_release_observed",
+        "is_right_censored": True,
+        "transition_status": RIGHT_CENSORED_NO_CLEAN,
+        "clean_transition_type": "",
     }
     if clean is None:
         return row
@@ -705,25 +733,48 @@ def _patch_delay_row(base: Dict[str, Any], clean: Optional[Dict[str, Any]]) -> D
         clean_release_date=release.get("release_date"),
     )
     status = clean["status"]
-    if status in {PATCHED_CLEAN_VERSION, PATCHED_REMOVED_COMPONENT} and delay is None:
+    is_demonstrably_clean = status in {CLEAN_VERSION_TRANSITION, CLEAN_BACKPORT_EVIDENCE}
+    if is_demonstrably_clean and delay is None:
         status = PATCHED_UNKNOWN_DATE
-    if status in {UNKNOWN_VERSION_AFTER_AFFECTED, PATCHED_UNKNOWN_DATE}:
+        is_demonstrably_clean = False
+    if not is_demonstrably_clean:
         published_delay = None
-        published_basis = "missing_clean_release_date"
+        published_basis = "not_demonstrably_clean"
+    first_post_date = base.get("first_post_disclosure_affected_release_date")
+    if is_demonstrably_clean and not first_post_date:
+        published_delay = None
+        published_basis = "no_post_disclosure_affected_release"
+    observed_remediation = (
+        _days_between(first_post_date, release.get("release_date"))
+        if is_demonstrably_clean and first_post_date
+        else None
+    )
+    disclosure_interval = published_delay if is_demonstrably_clean and first_post_date else None
+    disclosure_basis = (
+        published_basis
+        if is_demonstrably_clean and first_post_date
+        else "no_post_disclosure_affected_release_or_no_demonstrably_clean_release"
+    )
     row.update(
         {
             "patch_status": status,
             "patch_basis": clean["basis"],
-            "first_clean_record_id": release["record_id"],
-            "first_clean_firmware_version": release.get("firmware_version") or "",
-            "first_clean_release_date": release.get("release_date"),
-            "first_clean_date_source": release.get("date_source") or "",
-            "first_clean_date_confidence": release.get("date_confidence"),
-            "first_clean_date_evidence": release.get("date_evidence") or "",
+            "first_clean_record_id": release["record_id"] if is_demonstrably_clean else "",
+            "first_clean_firmware_version": release.get("firmware_version") or "" if is_demonstrably_clean else "",
+            "first_clean_release_date": release.get("release_date") if is_demonstrably_clean else None,
+            "first_clean_date_source": release.get("date_source") or "" if is_demonstrably_clean else "",
+            "first_clean_date_confidence": release.get("date_confidence") if is_demonstrably_clean else None,
+            "first_clean_date_evidence": release.get("date_evidence") or "" if is_demonstrably_clean else "",
             "clean_component_version": clean.get("clean_component_version") or "",
-            "patch_delay_days": delay if status != UNKNOWN_VERSION_AFTER_AFFECTED else None,
+            "patch_delay_days": delay if is_demonstrably_clean else None,
             "published_patch_delay_days": published_delay,
             "published_patch_delay_basis": published_basis,
+            "observed_remediation_latency_days": observed_remediation,
+            "disclosure_to_clean_interval_days": disclosure_interval,
+            "disclosure_to_clean_basis": disclosure_basis,
+            "is_right_censored": not is_demonstrably_clean,
+            "transition_status": status,
+            "clean_transition_type": "version_outside_advisory_range" if is_demonstrably_clean else "",
         }
     )
     return row
@@ -741,6 +792,23 @@ def _published_patch_delay(*, published_at: Any, clean_release_date: Any) -> Tup
     return (clean_date - published_date).days, "clean_release_after_publication"
 
 
+def _first_post_disclosure_affected_release(
+    *,
+    releases: Sequence[Dict[str, Any]],
+    affected_indexes: Sequence[int],
+    published_at: Any,
+) -> Optional[Dict[str, Any]]:
+    published_date = _parse_date(str(published_at) if published_at else None)
+    if published_date is None:
+        return None
+    for index in affected_indexes:
+        release = releases[index]
+        release_date = _parse_date(release.get("release_date"))
+        if release_date is not None and release_date >= published_date:
+            return release
+    return None
+
+
 def _vendor_patch_delay_summary(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     grouped: Dict[str, Dict[str, Any]] = defaultdict(
         lambda: {
@@ -753,8 +821,13 @@ def _vendor_patch_delay_summary(rows: Sequence[Dict[str, Any]]) -> List[Dict[str
             "vulnerabilities": set(),
         }
     )
-    patched_statuses = {PATCHED_CLEAN_VERSION, PATCHED_REMOVED_COMPONENT, PATCHED_UNKNOWN_DATE}
-    unknown_statuses = {UNKNOWN_VERSION_AFTER_AFFECTED}
+    patched_statuses = {CLEAN_VERSION_TRANSITION, CLEAN_BACKPORT_EVIDENCE}
+    unknown_statuses = {
+        UNKNOWN_TRANSITION_COMPONENT_ABSENT,
+        UNKNOWN_TRANSITION_PARTIAL_EXTRACTION,
+        UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN,
+        PATCHED_UNKNOWN_DATE,
+    }
     for row in rows:
         vendor = row["vendor"]
         stats = grouped[vendor]
@@ -762,10 +835,10 @@ def _vendor_patch_delay_summary(rows: Sequence[Dict[str, Any]]) -> List[Dict[str
         stats["vulnerabilities"].add(row["vulnerability_id"])
         if row["patch_status"] in patched_statuses:
             stats["patched"] += 1
-            if row.get("patch_delay_days") is not None:
-                stats["delays"].append(int(row["patch_delay_days"]))
-            if row.get("published_patch_delay_days") is not None:
-                stats["published_delays"].append(int(row["published_patch_delay_days"]))
+            if row.get("observed_remediation_latency_days") is not None:
+                stats["delays"].append(int(row["observed_remediation_latency_days"]))
+            if row.get("disclosure_to_clean_interval_days") is not None:
+                stats["published_delays"].append(int(row["disclosure_to_clean_interval_days"]))
         elif row["patch_status"] in unknown_statuses:
             stats["unknown"] += 1
         else:
@@ -893,6 +966,10 @@ def _truthy(value: Any) -> bool:
     return str(value).strip().casefold() in {"1", "true", "yes", "y"}
 
 
+def _select_fields(row: Dict[str, Any], fields: Sequence[str]) -> Dict[str, Any]:
+    return {field: row.get(field) for field in fields if field in row}
+
+
 def _max_severity(rows: Sequence[Dict[str, Any]]) -> str:
     order = {"CRITICAL": 5, "HIGH": 4, "MEDIUM": 3, "LOW": 2, "NONE": 1}
     best = ""
@@ -909,10 +986,12 @@ def _max_severity(rows: Sequence[Dict[str, Any]]) -> str:
 def _patch_status_rank(status: str) -> int:
     return {
         UNPATCHED: 0,
-        UNKNOWN_VERSION_AFTER_AFFECTED: 1,
+        UNKNOWN_TRANSITION_COMPONENT_ABSENT: 1,
+        UNKNOWN_TRANSITION_PARTIAL_EXTRACTION: 1,
+        UNKNOWN_TRANSITION_KNOWN_TO_UNKNOWN: 1,
         PATCHED_UNKNOWN_DATE: 2,
-        PATCHED_CLEAN_VERSION: 3,
-        PATCHED_REMOVED_COMPONENT: 4,
+        CLEAN_VERSION_TRANSITION: 3,
+        CLEAN_BACKPORT_EVIDENCE: 4,
     }.get(status, 9)
 
 

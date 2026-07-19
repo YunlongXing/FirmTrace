@@ -1,0 +1,7 @@
+step,condition,yes,no
+1,later comparable release exists?,inspect component evidence,RIGHT_CENSORED_NO_CLEAN_RELEASE
+2,same component detected in later release?,inspect version,UNKNOWN_OR_NON_COMPARABLE_TRANSITION unless removal is explicitly supported
+3,later version known?,compare range,UNKNOWN_OR_NON_COMPARABLE_TRANSITION
+4,later version outside associated range?,DEMONSTRABLY_CLEAN_VERSION,RIGHT_CENSORED_NO_CLEAN_RELEASE
+5,backport/vendor patch evidence exists?,DEMONSTRABLY_CLEAN_VERSION if source-audited,do not infer clean from name-only evidence
+6,partial extraction or branch change?,UNKNOWN_OR_NON_COMPARABLE_TRANSITION,apply previous decision

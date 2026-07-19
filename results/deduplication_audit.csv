@@ -1,0 +1,6 @@
+check,left_metric,left_value,right_metric,right_value,interpretation
+normalized_rows_vs_presence_grid,normalized_component_rows,190605,firmware_releases_times_tracked_families,186108,"normalized_component_row is hypothesis/evidence-selected row, not a unique firmware-family presence row; multiple versions or evidence paths may occur in one firmware-family"
+firmware_component_version_edges,CONTAINS_edges,57370,component_version_nodes,1026,"CONTAINS edges count per-firmware component-version observations, not unique component-version nodes"
+component_version_to_component_paths,INSTANCE_OF_edges,14498,component_version_nodes,1026,INSTANCE_OF preserves observation/provenance paths in the multigraph; canonical unique component-version nodes remain 1026
+advisory_pair_vs_provenance_edges,firmware_advisory_pairs,4333084,MATCHES_ADVISORY_provenance_edges,5886480,RQ2 uses unique firmware-advisory pairs; graph retains parallel component/version/source paths
+mapping_rows_vs_firmware_pair_index,advisory_mapping_rows,8128250,firmware_advisory_pairs,4333084,mapping rows are source/rule/component rows before firmware-advisory collapse

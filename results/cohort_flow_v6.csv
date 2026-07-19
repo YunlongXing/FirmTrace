@@ -1,0 +1,7 @@
+cohort,count,definition
+METADATA_DISCOVERED,22309,all merged connector metadata records
+SELECTED9K,9000,fixed dated materialization manifest
+PRIMARY_DIRECT_JOIN,5296,selected9k records with direct record_id in the analyzed timeline
+SELECTED_NO_DIRECT_TIMELINE_JOIN,3704,selected9k records without direct analyzed timeline ID
+SUPPLEMENTAL_MERGED_SNAPSHOT,1862,analyzed timeline rows outside selected9k direct IDs
+ALL_MERGED_SNAPSHOT,7158,component-bearing analyzed timeline used by existing RQ tables

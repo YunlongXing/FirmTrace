@@ -1,0 +1,19 @@
+state,count,definition
+discovered_metadata_records,22309,all vendor metadata records before selected materialization
+selected_dated_records,9000,selected records for materialization
+selected_records_with_no_url,0,selected rows without a download URL
+reuse_existing_artifact_records,1,selected rows marked as reuse of existing artifact
+download_attempted_records,7578,selected rows with downloader action=download
+download_success_or_materialized_records,7579,records with a materialized path or digest
+download_failed_records,0,download-attempted records without materialized artifact in compact selected table
+records_with_sha256,5182,selected rows with observed or vendor-provided SHA-256
+records_missing_sha256,3818,selected rows without SHA-256 in compact selected table
+full_extraction_records,3363,selected rows with FULL extraction status
+partial_extraction_records,1228,selected rows with PARTIAL extraction status
+failed_extraction_records,0,selected rows with FAILED extraction status
+unattempted_or_not_recorded_extraction_records,4409,selected rows whose extraction status is absent or compact-table unknown
+analyzed_firmware_release_records,7158,records present in analyzed timeline
+component_bearing_analyzed_records,7158,analyzed records with at least one tracked component observation
+version_bearing_advisory_index_records,5891,analyzed records with at least one versioned advisory association in firmware_cve_index
+dated_temporal_eligible_records,6548,analyzed records with release-date evidence
+selected_not_in_analyzed_timeline,3704,selected records not present in final analyzed timeline

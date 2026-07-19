@@ -1,0 +1,7 @@
+field,value,definition
+input_population,22309,all rows in metadata_records.merged.csv after vendor connector merge
+eligible_date_rule,release_date present,selection considered dated metadata rows; rows without release_date remain out of the selected 9k set
+selection_size,9000,fixed materialization budget used for the frozen publication corpus
+priority_order,dated records prioritized by vendor coverage and scale budget; high-volume vendors capped,selected_9k is the frozen deterministic subset; per-vendor counts are reported in selection_bias_by_vendor_v5.csv
+random_seed,not used in compact selection artifact,the frozen selected_9k table records membership but not a random sampling seed
+excluded_records,13309,full metadata records not selected for materialization

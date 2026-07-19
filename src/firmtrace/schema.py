@@ -9,7 +9,7 @@ import re
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 from urllib.parse import urlparse
 
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 
 EVIDENCE_TYPES = {
     "sbom",
@@ -20,7 +20,18 @@ EVIDENCE_TYPES = {
     "manual",
 }
 
-MAPPING_STATUSES = {"affected", "fixed", "unknown"}
+MAPPING_STATUSES = {
+    "SKIPPED",
+    "AMBIGUOUS_IDENTITY",
+    "VERSION_RANGE_MATCH",
+    "CONTEXT_UNKNOWN",
+    "CONTEXT_INCOMPATIBLE",
+    "CONTEXT_COMPATIBLE",
+    "VALIDATED_EXPOSURE",
+    "VALIDATED_NOT_AFFECTED",
+    "AMBIGUOUS",
+    "CONFIGURATION_RELATED",
+}
 
 EVOLUTION_RELATIONS = {
     "supersedes",
@@ -228,6 +239,17 @@ class VulnerabilityMapping:
     source: str = "unknown"
     introduced_version: Optional[str] = None
     fixed_version: Optional[str] = None
+    version_match: Optional[bool] = None
+    dependency_conditions: Dict[str, Any] = field(default_factory=dict)
+    build_conditions: Dict[str, Any] = field(default_factory=dict)
+    runtime_conditions: Dict[str, Any] = field(default_factory=dict)
+    platform_conditions: Dict[str, Any] = field(default_factory=dict)
+    backport_status: str = "unknown"
+    mapping_source: Optional[str] = None
+    mapping_source_snapshot: Optional[str] = None
+    mapping_source_last_modified: Optional[str] = None
+    mapping_reason: Optional[str] = None
+    unresolved_conditions: List[str] = field(default_factory=list)
     source_refs: List[SourceRef] = field(default_factory=list)
     metadata: Dict[str, Any] = field(default_factory=dict)
 

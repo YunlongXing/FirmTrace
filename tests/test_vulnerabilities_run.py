@@ -27,7 +27,7 @@ def test_map_vulnerability_run_deduplicates_queries_and_skips_unknown_versions(t
     assert summary["skipped_unknown_version_rows"] == 1
     assert summary["unique_query_components"] == 1
     assert summary["mapping_rows"] == 2
-    assert summary["mapping_status_counts"] == {"CONFIRMED": 2}
+    assert summary["mapping_status_counts"] == {"VERSION_RANGE_MATCH": 2}
 
     rows = _read_jsonl(tmp_path / "vulns" / "vulnerability_mappings.jsonl")
     assert {row["record_id"] for row in rows} == {"fw_1", "fw_2"}
@@ -65,7 +65,7 @@ def test_cli_map_vulnerability_run_with_fixtures(tmp_path, capsys):
     assert outputs["mappings_jsonl"].endswith("vulnerability_mappings.jsonl")
     rows = _read_jsonl(tmp_path / "vulns" / "vulnerability_mappings.jsonl")
     assert rows[0]["vulnerability_id"] == "CVE-2020-1967"
-    assert rows[0]["mapping_status"] == "CONFIRMED"
+    assert rows[0]["mapping_status"] == "VERSION_RANGE_MATCH"
 
 
 def _source_bundle():

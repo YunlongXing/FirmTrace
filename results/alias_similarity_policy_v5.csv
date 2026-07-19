@@ -1,0 +1,6 @@
+step,operation,rule
+1,case folding,lowercase raw name and alias
+2,separator normalization,"map _, -, ., / and whitespace to tokens"
+3,vendor-prefix stripping,strip known vendor/package prefixes when configured
+4,token similarity,Jaccard over normalized tokens plus edit-distance tie-break
+5,candidate margin,accept top fuzzy candidate only if score >= 0.72 and margin >= 0.08

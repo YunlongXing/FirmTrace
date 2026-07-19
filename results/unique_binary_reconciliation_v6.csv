@@ -1,0 +1,9 @@
+metric,value,definition
+selected_records,9000,release-record denominator in selected9k
+sha_bearing_selected_records,5182,selected records with a SHA-256 digest
+unique_sha256_binaries,5147,unique digest values among selected records
+duplicate_digest_values,28,digest values linked to more than one release record
+records_with_duplicate_digest,63,release records whose digest is non-unique
+duplicate_digest_extra_records,35,extra release records after first occurrence per duplicate digest
+digests_appearing_in_multiple_products,26,duplicate digest spans more than one vendor/product/model tuple
+digests_appearing_in_multiple_vendors,0,duplicate digest spans more than one vendor

@@ -1,0 +1,12 @@
+field,value
+metadata_crawl_start,2026-07-01T15:49:47+00:00
+metadata_crawl_end,2026-07-01T15:53:40+00:00
+firmware_download_cutoff,not_available_in_compact_artifact
+latest_release_cutoff,2026-06-30
+nvd_snapshot,frozen advisory rows; exact timestamp not available in compact artifact
+osv_snapshot,frozen advisory rows; exact timestamp not available in compact artifact
+epss_snapshot,enrichment fields if present; exact timestamp not available in compact artifact
+kev_snapshot,enrichment fields if present; exact timestamp not available in compact artifact
+analysis_timezone,UTC for artifact timestamps; release dates treated as calendar dates
+analysis_cutoff,<artifact-root>/quality_checks/nvd_query_error_retry_table.csv
+snapshot_manifest,results/snapshot_manifest.json

@@ -1,0 +1,8 @@
+metric,value,source
+indexed_component_version_observations,35477,compact index
+zero_match_observations,15716,versioned rows not present in advisory index
+p50_advisories_per_indexed_observation,17,revision4 compact distribution
+p90_advisories_per_indexed_observation,70,revision4 compact distribution
+p95_advisories_per_indexed_observation,1504,revision4 compact distribution
+p99_advisories_per_indexed_observation,not_available_from_component_quantile_table,requires row-level observation fanout
+max_advisories_per_indexed_observation,1511,mapping_fanout_by_component.csv

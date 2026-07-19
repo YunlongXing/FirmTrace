@@ -1,0 +1,192 @@
+{
+  "component_fanout_top20": [
+    {
+      "component": "Linux kernel",
+      "cve_count": 7353,
+      "firmware_count": 2325
+    },
+    {
+      "component": "OpenSSL",
+      "cve_count": 274,
+      "firmware_count": 5307
+    },
+    {
+      "component": "curl",
+      "cve_count": 138,
+      "firmware_count": 2691
+    },
+    {
+      "component": "Samba",
+      "cve_count": 122,
+      "firmware_count": 160
+    },
+    {
+      "component": "libxml2",
+      "cve_count": 88,
+      "firmware_count": 536
+    },
+    {
+      "component": "OpenSSH",
+      "cve_count": 84,
+      "firmware_count": 165
+    },
+    {
+      "component": "wolfSSL",
+      "cve_count": 76,
+      "firmware_count": 124
+    },
+    {
+      "component": "Expat",
+      "cve_count": 61,
+      "firmware_count": 893
+    },
+    {
+      "component": "mbedTLS",
+      "cve_count": 51,
+      "firmware_count": 288
+    },
+    {
+      "component": "dnsmasq",
+      "cve_count": 47,
+      "firmware_count": 760
+    },
+    {
+      "component": "NTP",
+      "cve_count": 41,
+      "firmware_count": 302
+    },
+    {
+      "component": "BusyBox",
+      "cve_count": 40,
+      "firmware_count": 2749
+    },
+    {
+      "component": "hostapd",
+      "cve_count": 39,
+      "firmware_count": 859
+    },
+    {
+      "component": "wpa_supplicant",
+      "cve_count": 37,
+      "firmware_count": 1928
+    },
+    {
+      "component": "lighttpd",
+      "cve_count": 30,
+      "firmware_count": 951
+    },
+    {
+      "component": "SQLite",
+      "cve_count": 30,
+      "firmware_count": 147
+    },
+    {
+      "component": "Avahi",
+      "cve_count": 19,
+      "firmware_count": 1338
+    },
+    {
+      "component": "Dropbear SSH",
+      "cve_count": 16,
+      "firmware_count": 467
+    },
+    {
+      "component": "OpenVPN",
+      "cve_count": 15,
+      "firmware_count": 324
+    },
+    {
+      "component": "zlib",
+      "cve_count": 12,
+      "firmware_count": 1789
+    }
+  ],
+  "firmware_cve_rows_excluding_configuration_cves": 4330759,
+  "linux_kernel_firmware_cve_rows_excluding_configuration_cves": 3599081,
+  "mapping_row_to_cve_count_distribution": "requires_full_merged_vulnerability_mappings_jsonl",
+  "multi_component_firmware_cve_rows": 10910,
+  "top_cve_fanout": [
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2023-5678"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2024-0727"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2025-68160"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2025-69421"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-22796"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-28388"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-28389"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-28390"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-34180"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-42766"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-45447"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-7383"
+    },
+    {
+      "firmware_count": 4362,
+      "vulnerability_id": "CVE-2026-9076"
+    },
+    {
+      "firmware_count": 4351,
+      "vulnerability_id": "CVE-2023-0464"
+    },
+    {
+      "firmware_count": 4351,
+      "vulnerability_id": "CVE-2023-0465"
+    },
+    {
+      "firmware_count": 4351,
+      "vulnerability_id": "CVE-2023-0466"
+    },
+    {
+      "firmware_count": 4351,
+      "vulnerability_id": "CVE-2023-2650"
+    },
+    {
+      "firmware_count": 4281,
+      "vulnerability_id": "CVE-2023-3817"
+    },
+    {
+      "firmware_count": 3991,
+      "vulnerability_id": "CVE-2025-69418"
+    },
+    {
+      "firmware_count": 3991,
+      "vulnerability_id": "CVE-2025-69419"
+    }
+  ],
+  "unique_cves_excluding_configuration_cves": 8578,
+  "why_graph_edges_are_fewer_than_mapping_rows": "graph edges aggregate repeated mapping rows by source node, target node, and edge type; mapping rows preserve per-firmware/per-component evidence."
+}

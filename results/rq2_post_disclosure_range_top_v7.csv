@@ -1,0 +1,7 @@
+profile,rank,vulnerability_id,component,disclosure_date,post_disclosure_vendors,post_disclosure_products,post_disclosure_product_keys,post_disclosure_releases,eligible_latest_keys,latest_matching_keys
+ALL_DATED,1,CVE-2022-35252,curl,2022-09-23,13,187,409,1233,409,
+ALL_DATED,2,CVE-2022-32221,curl,2022-12-05,13,186,408,1216,408,
+ALL_DATED,3,CVE-2023-27533,curl,2023-03-30,14,182,404,1200,404,
+ALL_DATED,4,CVE-2022-43552,curl,2023-02-09,13,185,407,1164,407,
+ALL_DATED,5,CVE-2022-32206,curl,2022-07-07,13,165,387,1075,387,
+ALL_DATED,6,CVE-2023-27534,curl,2023-03-30,14,181,403,1044,403,

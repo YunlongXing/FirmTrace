@@ -1,0 +1,26 @@
+component,denominator_profile,numerator_releases,denominator_releases,coverage_percent,interpretation
+OpenSSL,component_bearing_all_merged_snapshot,6761,7158,94.5,reported component-bearing coverage
+OpenSSL,selected9k_release_records,6761,9000,75.1,lower-bound numerator reused; row-level direct component join unavailable
+OpenSSL,primary_direct_join_records,,5296,,not computable from compact result bundle because numerator includes merged/supplemental records
+OpenSSL,primary_direct_join_full_extraction_records,,1924,,not computable from compact result bundle because numerator includes merged/supplemental records
+OpenSSL,primary_direct_join_full_or_partial_records,,2190,,not computable from compact result bundle because numerator includes merged/supplemental records
+zlib,component_bearing_all_merged_snapshot,3693,7158,51.6,reported component-bearing coverage
+zlib,selected9k_release_records,3693,9000,41.0,lower-bound numerator reused; row-level direct component join unavailable
+zlib,primary_direct_join_records,3693,5296,69.7,lower-bound numerator reused; row-level direct component join unavailable
+zlib,primary_direct_join_full_extraction_records,,1924,,not computable from compact result bundle because numerator includes merged/supplemental records
+zlib,primary_direct_join_full_or_partial_records,,2190,,not computable from compact result bundle because numerator includes merged/supplemental records
+Linux kernel,component_bearing_all_merged_snapshot,2839,7158,39.7,reported component-bearing coverage
+Linux kernel,selected9k_release_records,2839,9000,31.5,lower-bound numerator reused; row-level direct component join unavailable
+Linux kernel,primary_direct_join_records,2839,5296,53.6,lower-bound numerator reused; row-level direct component join unavailable
+Linux kernel,primary_direct_join_full_extraction_records,,1924,,not computable from compact result bundle because numerator includes merged/supplemental records
+Linux kernel,primary_direct_join_full_or_partial_records,,2190,,not computable from compact result bundle because numerator includes merged/supplemental records
+curl,component_bearing_all_merged_snapshot,3164,7158,44.2,reported component-bearing coverage
+curl,selected9k_release_records,3164,9000,35.2,lower-bound numerator reused; row-level direct component join unavailable
+curl,primary_direct_join_records,3164,5296,59.7,lower-bound numerator reused; row-level direct component join unavailable
+curl,primary_direct_join_full_extraction_records,,1924,,not computable from compact result bundle because numerator includes merged/supplemental records
+curl,primary_direct_join_full_or_partial_records,,2190,,not computable from compact result bundle because numerator includes merged/supplemental records
+BusyBox,component_bearing_all_merged_snapshot,2767,7158,38.7,reported component-bearing coverage
+BusyBox,selected9k_release_records,2767,9000,30.7,lower-bound numerator reused; row-level direct component join unavailable
+BusyBox,primary_direct_join_records,2767,5296,52.2,lower-bound numerator reused; row-level direct component join unavailable
+BusyBox,primary_direct_join_full_extraction_records,,1924,,not computable from compact result bundle because numerator includes merged/supplemental records
+BusyBox,primary_direct_join_full_or_partial_records,,2190,,not computable from compact result bundle because numerator includes merged/supplemental records

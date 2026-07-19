@@ -1,0 +1,26 @@
+canonical_component,unique_advisory_count
+Linux kernel,7354
+OpenSSL,274
+curl,138
+Samba,122
+libxml2,88
+OpenSSH,84
+wolfSSL,76
+Expat,61
+mbedTLS,51
+dnsmasq,47
+NTP,41
+BusyBox,40
+hostapd,39
+wpa_supplicant,36
+SQLite,30
+lighttpd,30
+Avahi,19
+Dropbear SSH,16
+OpenVPN,15
+zlib,12
+miniupnpd,11
+libpcap,10
+PPP,6
+uClibc,5
+iptables,4

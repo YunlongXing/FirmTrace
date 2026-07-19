@@ -43,7 +43,7 @@ missing and a valid candidate is found.
 firmtrace release-date-backfill \
   --manifest reports/component_identification/supplemental_scale_20260605_precision8/selected_component_manifest.jsonl \
   --plan-records reports/download_plan/download_plan_records.jsonl \
-  --extracted-root /path/to/firmtrace_experiments/extracted/metadata_baseline/supplemental_scale/cheap_pass \
+  --extracted-root /home/dragon/firmtrace_experiments/extracted/metadata_baseline_v2_20260602/supplemental_scale_20260605/cheap_pass \
   --output-dir reports/release_date_backfill/supplemental_scale_20260605 \
   --name supplemental_scale_20260605_release_date_backfill \
   --vendor NETGEAR \

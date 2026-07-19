@@ -1,0 +1,4 @@
+profile,episodes,singleton_episodes,episodes_ge_2y,episodes_ge_4y,interpretation
+ALL_DATED,10584,5149,977,310,observed contiguous visibility span
+MIN_TWO_MATCHING_RELEASES,5435,0,977,310,removes singleton lower-bound spans
+POST_DISCLOSURE_SPAN,requires per-episode advisory publication join,,,,not used as a primary result

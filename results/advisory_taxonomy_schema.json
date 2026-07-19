@@ -1,0 +1,25 @@
+{
+  "applicability_context_state": [
+    "NO_EXTRA_CONDITION",
+    "CONDITION_SATISFIED",
+    "CONDITION_UNSATISFIED",
+    "CONDITION_UNKNOWN"
+  ],
+  "external_validation_state": [
+    "NOT_VALIDATED",
+    "VALIDATED_EXPOSURE",
+    "VALIDATED_NOT_EXPOSED"
+  ],
+  "identity_range_decision": [
+    "NO_MATCH",
+    "RANGE_MATCH",
+    "RANGE_AMBIGUOUS",
+    "IDENTITY_AMBIGUOUS"
+  ],
+  "rules": [
+    "Runtime, feature, dependency, build, or platform predicates do not negate a range match; they set applicability context.",
+    "Unresolved applicability blocks CONTEXT_COMPATIBLE or VALIDATED_EXPOSURE claims.",
+    "CPE identity uncertainty and version-boundary uncertainty enter ambiguity states, not primary RANGE_MATCH.",
+    "Source-declared unbounded ranges are distinct from parser-ambiguous open-ended ranges."
+  ]
+}

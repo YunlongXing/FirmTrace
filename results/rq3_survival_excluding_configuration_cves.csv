@@ -1,0 +1,19 @@
+vulnerability_id,vendor,product,model,canonical_component,first_seen,last_seen,survival_days,associated_firmware_count,claim_scope
+CVE-2006-2935,ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2006-2935,ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2007-4998,ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2007-4998,ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2009-0021,ASUS,DSL-AC68R,dsl-ac68r,NTP,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2009-0021,ASUS,DSL-AC68U,dsl-ac68u,NTP,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2009-3563,ASUS,DSL-AC68R,dsl-ac68r,NTP,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2009-3563,ASUS,DSL-AC68U,dsl-ac68u,NTP,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-0742,ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-0742,ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-1633,ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-1633,ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3864,ASUS,DSL-AC68R,dsl-ac68r,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3864,ASUS,DSL-AC68U,dsl-ac68u,OpenSSL,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3875,ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3875,ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3876,ASUS,DSL-AC68R,dsl-ac68r,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure
+CVE-2010-3876,ASUS,DSL-AC68U,dsl-ac68u,Linux kernel,2011-11-09,2025-05-05,4926,,advisory_association_survival_not_validated_exposure

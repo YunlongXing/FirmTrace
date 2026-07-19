@@ -1,0 +1,8 @@
+metric,value,interpretation
+selected_metadata_records,9000,release-record view denominator
+records_with_sha256,5182,rows with digest available in local selected metadata
+unique_sha256_artifacts,5147,unique-binary view available from local metadata
+sha256_values_linked_to_multiple_release_records,28,release-record duplication by digest
+sha256_values_cross_vendor,0,same digest appears under more than one vendor in selected metadata
+sha256_values_cross_product,26,same digest appears under more than one vendor/product/model tuple
+unique_binary_sensitivity_status,artifact_digest_available_for_selected_metadata,full RQ recomputation by unique SHA requires per-record component/advisory joins

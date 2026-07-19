@@ -27,7 +27,7 @@ def test_propagation_graph_answers_reuse_and_cve_queries(tmp_path):
     assert stats["node_types"][NODE_VENDOR] == 2
     assert stats["node_types"][NODE_CVE] == 1
     assert stats["edge_types"]["contains"] == 4
-    assert stats["edge_types"]["affected_by"] == 3
+    assert stats["edge_types"]["matches_advisory"] == 3
 
     vendors = graph.vendors_using_component("OpenSSL")
     assert [row["vendor"] for row in vendors] == ["ACME", "BETA"]
@@ -100,7 +100,7 @@ def test_neo4j_export_writes_nodes_edges_and_cypher(tmp_path):
         edge_rows = list(csv.DictReader(handle))
 
     assert any(row[":LABEL"] == "Component" and "OpenSSL" in row["properties"] for row in node_rows)
-    assert any(row[":TYPE"] == "AFFECTED_BY" for row in edge_rows)
+    assert any(row[":TYPE"] == "MATCHES_ADVISORY" for row in edge_rows)
     assert "component_id" in paths["cypher"].read_text(encoding="utf-8")
 
 

@@ -1,0 +1,7 @@
+field,participates_in_key,unknown_placeholder
+vendor,yes,UNKNOWN_VENDOR
+canonical_product,yes,UNKNOWN_PRODUCT
+model,yes,UNKNOWN_MODEL
+hardware_revision,yes_if_available,UNKNOWN_HWREV
+region,yes_if_available,UNKNOWN_REGION
+release_branch,yes_if_available,UNKNOWN_BRANCH

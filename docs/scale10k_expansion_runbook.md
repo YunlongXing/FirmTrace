@@ -1,7 +1,7 @@
 # Scale-to-10k Firmware Expansion Runbook
 
 This runbook records the operational plan for expanding the FIRMTRACE
-date-fixed baseline from 4,962 analyzed firmware releases toward 10,000.
+date-fixed paper baseline from 4,962 analyzed firmware releases toward 10,000.
 
 ## Inputs
 
@@ -39,11 +39,11 @@ QA artifacts, and the Phase 2 extraction input manifest.
 Example:
 
 ```bash
-BASE=/path/to/firmtrace_experiments/reports/metadata_baseline_v2_plus_vendor_expansion
+BASE=/home/dragon/firmtrace_experiments/reports/metadata_baseline_v2_plus_vendor_expansion_20260606
 RUN=scale10k_datefix_selected_20260626
-FIRMTRACE=/path/to/FirmTrace/.venv/bin/firmtrace
+FIRMTRACE=/home/dragon/firmtrace_experiments/FIRMTRACE/.venv/bin/firmtrace
 
-bash /path/to/FirmTrace/scripts/run_scale10k_materialization.sh \
+bash /home/dragon/firmtrace_experiments/FIRMTRACE/scripts/run_scale10k_materialization.sh \
   --jobs "$BASE/download_plan/$RUN/download_jobs.jsonl" \
   --plan-records "$BASE/download_plan/$RUN/download_plan_records.jsonl" \
   --run-root "$BASE/download_runs/$RUN" \

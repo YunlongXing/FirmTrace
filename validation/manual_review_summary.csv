@@ -1,0 +1,7 @@
+review_stage,rows,completed,accepted,rejected,uncertain,not_applicable,reviewer_agreement_rows,reviewer_exact_agreement,cohens_kappa
+ALL,199,199,188,0,11,0,199,193,0.632
+advisory_mapping,56,56,50,0,6,0,56,52,0.522
+component_identification,13,13,13,0,0,0,13,13,1.000
+rq2_advisory_association,25,25,24,0,1,0,25,25,1.000
+rq3_episode_survival,25,25,25,0,0,0,25,25,1.000
+rq4_transition,80,80,76,0,4,0,80,78,0.654

@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Tuple
 
+from firmtrace.vulnerabilities.records import ADVISORY_ASSOCIATION_STATUSES, normalize_mapping_status
+
 
 @dataclass(frozen=True)
 class VulnerabilityMappingMetrics:
@@ -45,7 +47,7 @@ def evaluate_vulnerability_mappings(
             continue
         pair = _pair(row)
         predicted_pairs.add(pair)
-        if row.get("mapping_status") == "CONFIRMED":
+        if normalize_mapping_status(row.get("mapping_status")) in ADVISORY_ASSOCIATION_STATUSES:
             confirmed_pairs.add(pair)
 
     true_positives = len(predicted_pairs & gold_pairs)

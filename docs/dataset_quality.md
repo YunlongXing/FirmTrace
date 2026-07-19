@@ -2,9 +2,9 @@
 
 ## Goal
 
-The dataset quality report turns versioned FIRMTRACE outputs into an
-evaluation-ready vendor coverage table. It is designed to support dataset
-description, scope, and limitation reporting.
+The dataset quality report turns frozen FIRMTRACE artifacts into a
+publication-ready vendor coverage table. It is designed to support the dataset
+description and limitations sections of the paper.
 
 ## Architecture
 
@@ -35,8 +35,8 @@ The table intentionally separates two denominators:
 - `extraction_total` and `component_firmware`: upstream materialized firmware
   coverage used by the extraction and component-identification stages.
 
-This keeps the evaluation transparent when upstream extraction coverage is
-larger than the precision-oriented analysis subset.
+This keeps the paper honest when upstream extraction coverage is larger than the
+precision-oriented analysis subset.
 
 ## Columns
 
@@ -75,12 +75,14 @@ firmtrace dataset-quality-artifact-run \
   --name full_run_precision8_quality_dateaware_20260605
 ```
 
-## Report Use
+## Paper Use
 
-Use the LaTeX output as a dataset-quality table in reports. The caption should
-state that the analysis baseline is the precision-oriented subset used for the
-longitudinal results, while extraction/component coverage reflects the broader
-materialized firmware pool available to the pipeline.
+Use the LaTeX output as a dataset-quality table near the dataset section. The
+caption should state that the analysis baseline is the precision-oriented
+six-vendor subset used for the longitudinal results, while extraction/component
+coverage reflects the broader materialized firmware pool available to the
+pipeline.
 
 The generated LaTeX uses a full-width `table*` with `\resizebox{\linewidth}{!}`
-for compact layout; include `graphicx` in templates that do not already load it.
+for compact paper layout; include `graphicx` in templates that do not already
+load it.

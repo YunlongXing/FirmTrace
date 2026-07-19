@@ -1,0 +1,201 @@
+canonical_component,normalized_version,unique_advisories,firmware_advisory_pairs
+Linux kernel,6.6.51,1511,102748
+Linux kernel,6.1.118,1511,14282
+Linux kernel,5.15.179,1511,12088
+Linux kernel,5.15.25,1511,6044
+Linux kernel,6.1.55,1511,1511
+Linux kernel,5.10.176,1510,116270
+Linux kernel,5.10.80,1510,9060
+Linux kernel,5.10.201,1510,1510
+Linux kernel,5.6.3-e500,1509,10563
+Linux kernel,4.19.294,1507,142424
+Linux kernel,5.4.211,1507,74384
+Linux kernel,4.14.241,1507,58773
+Linux kernel,5.4.213,1507,37675
+Linux kernel,5.4.281,1507,33154
+Linux kernel,5.4.164,1507,31647
+Linux kernel,5.4.179,1507,29432
+Linux kernel,5.4.238,1507,16577
+Linux kernel,5.4.246,1507,16577
+Linux kernel,5.4.271,1507,15070
+Linux kernel,4.19.246-1-0f5b5ed4c104df568604de1e1b343762,1507,6028
+Linux kernel,4.19.246-1-80337e580a3eed235c765aaa5b1ba5bd,1507,6028
+Linux kernel,5.4.293,1507,6028
+Linux kernel,4.19.275,1507,4521
+Linux kernel,4.19.246-1-4d5f6474179bb3d676576e8b40c9ad30,1507,3014
+Linux kernel,5.4.158,1507,3014
+Linux kernel,5.4.195,1507,3014
+Linux kernel,5.4.277,1507,3014
+Linux kernel,5.4.219,1507,1507
+Linux kernel,4.19.183,1506,173178
+Linux kernel,4.14.221,1506,87348
+Linux kernel,4.19.151,1506,37626
+Linux kernel,4.9.120,1506,28614
+Linux kernel,4.14.90,1506,22590
+Linux kernel,4.14.63,1506,15060
+Linux kernel,4.9.84,1506,15060
+Linux kernel,4.14.158,1506,7530
+Linux kernel,2.4.17_mvl21-malta-mips_fp,1506,3012
+Linux kernel,4.9.109,1506,3012
+Linux kernel,4.14.151,1506,1506
+Linux kernel,2.0,1505,97825
+Linux kernel,1.3.1,1505,33110
+Linux kernel,2.4.25,1505,4515
+Linux kernel,2.4.27,1505,4515
+Linux kernel,5.4.45,1505,4515
+Linux kernel,1.0.2,1505,3010
+Linux kernel,1.1.0,1505,3010
+Linux kernel,2.6.30,1505,1505
+Linux kernel,4.19.37,1505,1505
+Linux kernel,4.19.68,1505,1505
+Linux kernel,4.19.91,1505,1505
+Linux kernel,2.6.36,1504,552613
+Linux kernel,2.6.36.4brcmarm,1504,399492
+Linux kernel,3.14.77,1504,251168
+Linux kernel,4.4.60,1504,119416
+Linux kernel,3.4.103,1504,94752
+Linux kernel,3.3.8,1504,82840
+Linux kernel,4.2.8,1504,72192
+Linux kernel,4.4.0,1504,65973
+Linux kernel,4.4.140,1504,63168
+Linux kernel,3.10.108,1504,62019
+Linux kernel,4.4.198,1504,52901
+Linux kernel,3.14.43,1504,51136
+Linux kernel,2.4.20,1504,43616
+Linux kernel,3.10.20,1504,42112
+Linux kernel,2.6.31,1504,36096
+Linux kernel,3.10.90,1504,35935
+Linux kernel,3.18.27,1504,28576
+Linux kernel,3.10.14,1504,25568
+Linux kernel,3.4.113,1504,19552
+Linux kernel,2.6.30.9,1504,14962
+Linux kernel,4.4.176,1504,14004
+Linux kernel,3.10.24,1504,12032
+Linux kernel,3.10.104,1504,12016
+Linux kernel,3.10.102,1504,9024
+Linux kernel,3.14.26-g43b1178-00038-g96ef344,1504,9024
+Linux kernel,2.27,1504,7520
+Linux kernel,2.6.36.x,1504,7520
+Linux kernel,3.4.0,1504,6016
+Linux kernel,4.4.146,1504,6016
+Linux kernel,2.6.32,1504,4512
+Linux kernel,3.4.11-rt19,1504,4512
+Linux kernel,3.4.112-rt143-v1.3.6.1-rc1,1504,4512
+Linux kernel,4.4.93,1504,4512
+Linux kernel,4.1.38,1504,3008
+Linux kernel,4.4,1504,3008
+Linux kernel,3.10.14.x,1504,1778
+Linux kernel,2.6.32.42,1504,1504
+Linux kernel,2.6.36.4,1504,1504
+Linux kernel,3.18.21,1504,1504
+Linux kernel,3.3.4,1504,1504
+Linux kernel,4.4.14,1504,1504
+Linux kernel,2.6.19,1503,6012
+Linux kernel,2.6.19-gbfd354ee-dirty,1503,4509
+Linux kernel,2.6.19-dirty,1503,3006
+Linux kernel,2.6.19-g28ca358c-dirty,1503,1503
+Linux kernel,2.6.19-gc9794a6c-dirty,1503,1503
+Linux kernel,3.10.0,1503,1503
+Linux kernel,4.1.52,1500,1500
+Linux kernel,4.4-1-1810b5bca0a828abaf62c2f2e3b2291b,1499,1499
+Linux kernel,4.4-1-22077d08758295c01956a04dcdcac2ea,1499,1499
+Linux kernel,4.4-1-c63b3aa06784657df4d12f07d4f15949,1499,1499
+Linux kernel,4.4-1-d617017314c42418cbabc2eda7c10f2c,1499,1499
+Linux kernel,6.1.141,1373,15103
+Linux kernel,5.10.60-qnap,1113,5565
+Linux kernel,5.15.139,1078,2156
+Linux kernel,5.15.134,1064,4256
+Linux kernel,2.6.13.2,148,148
+Linux kernel,2.6.15,147,294
+OpenSSL,0.9.8,87,522
+Samba,4.1.6-Ubuntu,86,172
+OpenSSL,0.9.8a,85,255
+OpenSSL,0.9.8h,82,3608
+OpenSSL,0.9.8e,81,8505
+OpenSSL,0.9.8d,81,982
+OpenSSL,0.9.8i,80,890
+OpenSSL,1.0.2c,78,312
+curl,7.40.0,77,7700
+OpenSSL,1.0.2d,77,1688
+curl,7.35.0,77,1537
+curl,7.34.0,77,1155
+OpenSSL,1.0.1e,77,802
+OpenSSL,0.9.6d,76,85
+libxml2,2.7.2,75,900
+libxml2,2.7.8,74,8436
+curl,7.36.0,74,7071
+Samba,4.6.4,74,3626
+OpenSSL,0.9.7b,74,3256
+OpenSSL,1.0.1,74,1591
+curl,7.39.0,74,370
+OpenSSL,0.9.7c,74,148
+curl,7.38.0,74,148
+curl,7.32.0,73,7878
+curl,7.27.0,73,4687
+curl,7.42.1,73,877
+curl,7.29.0,72,7722
+OpenSSL,1.0.2,72,2451
+OpenSSL,0.9.7d,71,710
+curl,7.48.0,71,215
+OpenSSL,0.9.3,71,213
+curl,7.21.7,70,20720
+curl,7.23.1,70,4270
+curl,7.22.0,70,2187
+curl,7.23.0,70,1890
+curl,7.21.1,70,70
+OpenSSL,0.9.7e,69,897
+OpenSSL,0.9.7g,69,69
+OpenSSL,0.9.8b-fips,68,5176
+libxml2,2.9.2,67,5092
+OpenSSL,1.0.0d,67,938
+curl,7.20.0,67,88
+wolfSSL,4.7.0,67,67
+OpenSSL,1.0.0,66,43441
+wolfSSL,4.8.1,66,1584
+wolfSSL,5.5.4,65,1560
+wolfSSL,5.1.1,65,1365
+OpenSSL,1.0.1h,65,195
+wolfSSL,5.2.0,64,3264
+OpenSSL,0.9.8p,64,2112
+wolfSSL,5.5.3,64,192
+Samba,3.0.24,62,6758
+curl,7.19.7,62,953
+Expat,2.0.1,60,13320
+curl,7.18.2,60,6120
+curl,7.19.2,60,1230
+curl,7.19.0,60,360
+OpenSSL,1.0.2h,59,3506
+OpenSSL,1.0.0g,59,3269
+Linux kernel,2.4.25-LSDK-5.0.2.46,59,118
+Linux kernel,2.4.25-LSDK-5.3.1.31,59,59
+Expat,1.2,58,9976
+Expat,2.0.0,58,3190
+OpenSSH,3.5p1,58,1914
+OpenSSL,1.0.2g,58,638
+Expat,1.95.2,58,58
+OpenSSL,3.0.0,57,111559
+OpenSSH,3.6.1p2,57,704
+OpenSSH,2.0,56,280
+Expat,2.1.0,55,5995
+curl,7.57.0,55,880
+curl,7.54.1,55,275
+curl,7.52.1,55,220
+curl,7.56.0,55,220
+curl,7.58.0,55,200
+OpenSSL,0.9.8x,55,55
+curl,7.54.0,54,9288
+curl,7.57.0-DEV,54,5687
+curl,7.52.2-DEV,54,779
+curl,7.77.0,53,1448
+OpenSSL,1.0.1j,53,53
+OpenSSL,0.9.8y,52,156
+curl,7.60.0,51,2142
+curl,7.61.1,51,650
+curl,7.61.0,51,153
+OpenSSL,3.0.3,51,51
+curl,7.82.0,50,3824
+curl,7.60,50,2826
+curl,7.63.0,50,750
+curl,7.62.0,50,200
+Expat,2.2.0,50,150
+curl,7.64.1,50,100

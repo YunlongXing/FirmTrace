@@ -80,11 +80,16 @@ def test_timeline_artifact_runner_builds_patch_delay_outputs(tmp_path):
     assert patch_rows[0]["patch_delay_days"] == "152"
     assert patch_rows[0]["published_patch_delay_days"] == "121"
     assert patch_rows[0]["published_patch_delay_basis"] == "clean_release_after_publication"
+    assert patch_rows[0]["vulnerability_age_at_introduction_days"] == "-31"
+    assert patch_rows[0]["first_post_disclosure_affected_record_id"] == "fw_2"
+    assert patch_rows[0]["observed_remediation_latency_days"] == "92"
+    assert patch_rows[0]["disclosure_to_clean_interval_days"] == "121"
+    assert patch_rows[0]["is_right_censored"] == "False"
 
     vendor_rows = _read_csv(tmp_path / "out" / "vendor_patch_delay_summary.csv")
     assert vendor_rows[0]["vendor"] == "ACME"
     assert vendor_rows[0]["patched_vulnerability_count"] == "1"
-    assert vendor_rows[0]["median_patch_delay_days"] == "152"
+    assert vendor_rows[0]["median_patch_delay_days"] == "92"
     assert vendor_rows[0]["published_delay_observation_count"] == "1"
     assert vendor_rows[0]["median_published_patch_delay_days"] == "121"
 
@@ -115,8 +120,48 @@ def test_timeline_artifact_runner_marks_unknown_version_after_affected(tmp_path)
     assert summary["patch_status_counts"] == {UNKNOWN_VERSION_AFTER_AFFECTED: 1}
     patch_rows = _read_csv(tmp_path / "out" / "patch_delays.csv")
     assert patch_rows[0]["clean_component_version"] == "unknown"
+    assert patch_rows[0]["first_clean_record_id"] == ""
     assert patch_rows[0]["patch_delay_days"] == ""
     assert patch_rows[0]["published_patch_delay_days"] == ""
+    assert patch_rows[0]["is_right_censored"] == "True"
+
+
+def test_timeline_artifact_runner_does_not_treat_component_absence_as_clean(tmp_path):
+    normalized_run = tmp_path / "normalized"
+    vuln_run = tmp_path / "vulns"
+    normalized_run.mkdir()
+    vuln_run.mkdir()
+    _write_jsonl(
+        tmp_path / "metadata.jsonl",
+        [
+            _record("fw_1", "1.0.0", "2020-01-01"),
+            _record("fw_2", "1.1.0", "2020-03-01"),
+        ],
+    )
+    _write_jsonl(
+        normalized_run / "normalized_top1_components.jsonl",
+        [
+            _normalized(1, "fw_1", "OpenSSL", "component:openssl", "1.0.1u"),
+            _normalized(2, "fw_2", "zlib", "component:zlib", "1.2.11"),
+        ],
+    )
+    _write_jsonl(
+        vuln_run / "merged_vulnerability_mappings.jsonl",
+        [_mapping("fw_1", "OpenSSL", "component:openssl", "1.0.1u", "CVE-2020-0001", "2020-02-01")],
+    )
+
+    summary = build_timeline_artifacts(
+        normalized_run_dir=str(normalized_run),
+        vulnerability_mapping_dir=str(vuln_run),
+        metadata_records=str(tmp_path / "metadata.jsonl"),
+        output_dir=str(tmp_path / "out"),
+    )
+
+    assert summary["patch_status_counts"] == {"UNKNOWN_TRANSITION_COMPONENT_ABSENT": 1}
+    patch_rows = _read_csv(tmp_path / "out" / "patch_delays.csv")
+    assert patch_rows[0]["first_clean_record_id"] == ""
+    assert patch_rows[0]["patch_delay_days"] == ""
+    assert patch_rows[0]["is_right_censored"] == "True"
 
 
 def test_timeline_artifact_runner_clamps_clean_before_publication_delay(tmp_path):
@@ -152,8 +197,10 @@ def test_timeline_artifact_runner_clamps_clean_before_publication_delay(tmp_path
 
     patch_rows = _read_csv(tmp_path / "out" / "patch_delays.csv")
     assert patch_rows[0]["patch_delay_days"] == "31"
-    assert patch_rows[0]["published_patch_delay_days"] == "0"
-    assert patch_rows[0]["published_patch_delay_basis"] == "clean_release_before_or_on_publication"
+    assert patch_rows[0]["published_patch_delay_days"] == ""
+    assert patch_rows[0]["published_patch_delay_basis"] == "no_post_disclosure_affected_release"
+    assert patch_rows[0]["observed_remediation_latency_days"] == ""
+    assert patch_rows[0]["disclosure_to_clean_interval_days"] == ""
 
 
 def test_timeline_artifact_cli(tmp_path, capsys):

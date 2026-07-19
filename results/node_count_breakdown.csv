@@ -1,0 +1,8 @@
+node_type,legacy_artifact_type,count,node_key
+Vendor,Vendor,21,vendor_id
+Product,Product,1118,"vendor_id, product_id"
+FirmwareRelease,Firmware,7158,firmware_id / record_id
+Component,Component,26,canonical_component_id
+ComponentVersion,ComponentVersion,1026,"canonical_component_id, normalized_version"
+Advisory,CVE,8579,advisory_id
+TOTAL,,17928,

@@ -1,0 +1,26 @@
+source_weights:
+  package_metadata: 0.85
+  binary_version_string: 0.72
+  elf_metadata: 0.70
+  symbol_signature: 0.62
+  file_path_heuristic: 0.35
+extractor_local_score:
+  rule: max(source_weight * extractor_confidence) per distinct evidence category
+fusion:
+  rule: noisy_or_over_distinct_evidence_categories_times_version_agreement
+thresholds:
+  component_presence: 0.60
+  version_eligibility: 0.70
+  fuzzy_alias_similarity: 0.72
+  candidate_margin: 0.08
+  conflict_penalty_floor: 0.60
+negative_filters:
+  - firmware_release_number_as_component_version
+  - ABI_or_SONAME_suffix_as_upstream_version
+  - unrelated_nearby_version_string
+  - path_only_generic_directory_name
+version_policy:
+  unknown_version: skip_advisory_mapping
+  vendor_suffix: preserve_and_mark_ambiguous_unless_advisory_defines_suffix_semantics
+  open_ended_ranges: range_only_association_not_validated_exposure
+  pre_release: ambiguous_unless_source_explicitly_includes

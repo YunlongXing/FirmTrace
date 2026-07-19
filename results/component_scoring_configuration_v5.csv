@@ -1,0 +1,9 @@
+parameter,value,role
+component_presence_threshold,0.6,minimum fused heuristic score for component presence
+version_eligibility_threshold,0.7,minimum fused score for version-sensitive advisory mapping
+exact_alias_score,1.0,score assigned to exact alias match
+fuzzy_alias_threshold,0.72,minimum normalized token similarity
+candidate_margin_threshold,0.08,minimum score margin over next candidate for top-1 acceptance
+conflict_penalty,0.6,multiplier when incompatible versions are present
+unknown_version_agreement_factor,0.72,agreement factor when no version is observed
+path_only_profile,retained_for_reuse_not_version_mapping,path-only rows are not sufficient for advisory mapping

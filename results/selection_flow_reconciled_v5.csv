@@ -1,0 +1,10 @@
+stage,count,denominator,definition
+metadata_discovered,22309,,full merged metadata records
+metadata_with_release_date,13228,22309,full metadata rows with release_date
+selected_for_materialization,9000,22309,frozen selected_9k subset
+selected_with_release_date,9000,9000,selected rows with release_date
+excluded_not_selected,13309,22309,full metadata rows outside selected_9k
+analyzed_timeline_releases,7158,,frozen merged timeline artifact used by evaluation
+selected_record_id_overlap_with_timeline,5296,9000,direct record_id overlap between selected_9k and frozen timeline artifact
+timeline_records_not_in_selected_9k,1862,7158,analyzed timeline records contributed by earlier/supplemental materialization artifacts
+selected_records_not_in_timeline,3704,9000,selected records without direct record_id in analyzed timeline artifact

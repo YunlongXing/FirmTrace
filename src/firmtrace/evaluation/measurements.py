@@ -20,7 +20,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--product")
     parser.add_argument("--min-component-confidence", type=float, default=0.0)
     parser.add_argument("--min-mapping-confidence", type=float, default=0.0)
-    parser.add_argument("--mapping-status", choices=["CONFIRMED", "POTENTIAL", "ALL"], default="CONFIRMED")
+    parser.add_argument(
+        "--mapping-status",
+        choices=[
+            "VERSION_RANGE_MATCH",
+            "CONTEXT_COMPATIBLE",
+            "VALIDATED_EXPOSURE",
+            "AMBIGUOUS",
+            "SKIPPED",
+            "CONFIGURATION_RELATED",
+            "CONFIRMED",
+            "POTENTIAL",
+            "ALL",
+        ],
+        default="VERSION_RANGE_MATCH",
+    )
     args = parser.parse_args(argv)
 
     bundle = MeasurementRunner(FirmwareRepository(args.db)).run(

@@ -1,0 +1,9 @@
+unit,metric,value
+firmware_release,min,14
+firmware_release,p25,57
+firmware_release,p50,156
+firmware_release,p75,1654
+firmware_release,p90,1752
+firmware_release,p95,1916
+firmware_release,p99,2568
+firmware_release,max,3009

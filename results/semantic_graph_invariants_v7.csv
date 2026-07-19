@@ -1,0 +1,5 @@
+invariant,observed,expected,status
+semantic_instance_of_equals_component_versions,1026,1026,PASS
+rq1_denominator_equals_unique_firmware_component_presence,57370,57370,PASS
+rq2_pairs_equal_deduplicated_firmware_advisory_pairs,4333084,4333084,PASS
+legacy_edge_sum_matches_total,16266332,5966624,FAIL

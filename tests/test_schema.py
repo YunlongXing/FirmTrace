@@ -121,7 +121,7 @@ def build_dataset():
                 mapping_id=mapping_id,
                 component_version_id=component_version_id,
                 vulnerability_id="CVE-2016-2107",
-                status="affected",
+                status="VERSION_RANGE_MATCH",
                 source="nvd",
                 confidence=0.91,
             )

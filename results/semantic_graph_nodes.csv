@@ -1,0 +1,9 @@
+node_type,count,semantic_key
+Vendor,21,vendor_id
+Product,1118,"vendor_id, product_id"
+ProductKey,1143,"vendor, product, model, hardware, region, branch"
+FirmwareRelease,7158,record_id
+ComponentObservation,57370,"record_id, component, version, evidence_cluster"
+ComponentVersion,1026,"component, normalized_version"
+Component,26,canonical_component
+Advisory,8579,advisory_id

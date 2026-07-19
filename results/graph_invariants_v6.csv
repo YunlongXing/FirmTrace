@@ -1,0 +1,5 @@
+invariant,observed,expected,status
+node_type_sum,17928,17928,PASS
+edge_type_sum,5966624,5966624,PASS
+component_version_identity_edges,1026,1026,PASS_BY_SCHEMA_NOTE
+instance_of_provenance_paths,14498,14498,PASS_AS_MULTIGRAPH_PROJECTION

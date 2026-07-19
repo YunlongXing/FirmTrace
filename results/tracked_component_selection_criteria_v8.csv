@@ -1,0 +1,7 @@
+criterion,publication_ready_definition,rationale
+fixed_before_measurement,Tracked families are fixed before RQ measurement and are not selected because they produce high advisory counts.,prevents outcome-driven component selection
+firmware_relevance,Family is common in network-device firmware or security-relevant firmware services.,focuses the measurement on reusable firmware substrate
+alias_and_parser_support,"Family has component-specific aliases, negative filters, and version parser support.",enables repeatable identification across vendors
+identifier_support,"Family can be linked to stable PURL, CPE, or advisory-source identifiers when versioned evidence exists.",enables precision-oriented advisory association
+auditable_evidence,"Rows preserve paths, strings, source type, confidence, and normalization candidates.",makes component claims reviewable
+long_tail_exclusion,Unmapped long-tail names are retained as lower-confidence evidence but are not counted as tracked families.,keeps RQ5 scoped to consistently normalized families

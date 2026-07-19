@@ -58,12 +58,12 @@ def test_component_vendor_batch_runner_merges_batches(tmp_path):
     assert summary["batch_count"] == 2
     assert summary["completed_batches"] == 2
     assert summary["failed_batches"] == 0
-    assert summary["mapping_status_counts"] == {"CONFIRMED": 2}
+    assert summary["mapping_status_counts"] == {"VERSION_RANGE_MATCH": 2}
 
     merged = _read_jsonl(tmp_path / "batches" / "merged_vulnerability_mappings.jsonl")
     assert {row["batch_vendor"] for row in merged} == {"ASUS", "NETGEAR"}
     status_summary = (tmp_path / "batches" / "confirmed_potential_summary.csv").read_text(encoding="utf-8")
-    assert "overall,ALL,2,2,0,1" in status_summary
+    assert "overall,ALL,2,2,0,0,0,2,0,1" in status_summary
 
 
 def test_component_vendor_batch_runner_excludes_components(tmp_path):
@@ -129,9 +129,9 @@ def test_vulnerability_gold_sample(tmp_path):
     _write_jsonl(
         mapping_run / "merged_vulnerability_mappings.jsonl",
         [
-            _mapping_row(1, "ASUS", "OpenSSL", "CONFIRMED"),
-            _mapping_row(2, "NETGEAR", "OpenSSL", "POTENTIAL"),
-            _mapping_row(3, "ASUS", "BusyBox", "CONFIRMED"),
+            _mapping_row(1, "ASUS", "OpenSSL", "VERSION_RANGE_MATCH"),
+            _mapping_row(2, "NETGEAR", "OpenSSL", "AMBIGUOUS"),
+            _mapping_row(3, "ASUS", "BusyBox", "VERSION_RANGE_MATCH"),
         ],
     )
 
@@ -149,7 +149,7 @@ def test_vulnerability_gold_sample(tmp_path):
     sample = _read_jsonl(tmp_path / "gold" / "vulnerability_gold_sample.jsonl")
     predictions = _read_jsonl(tmp_path / "gold" / "vulnerability_eval_predictions.jsonl")
     assert {row["sample_id"] for row in sample} == {row["sample_id"] for row in predictions}
-    assert {"CONFIRMED", "POTENTIAL"} == {row["mapping_status"] for row in sample}
+    assert {"VERSION_RANGE_MATCH", "AMBIGUOUS"} == {row["mapping_status"] for row in sample}
 
 
 def _source_bundle():

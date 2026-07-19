@@ -13,6 +13,7 @@ authors = [
 ]
 dependencies = [
   "beautifulsoup4>=4.12",
+  "matplotlib>=3.7,<4",
   "networkx>=3.2,<4",
   "requests>=2.31",
   "SQLAlchemy>=2.0,<3",
@@ -24,6 +25,7 @@ firmtrace-extraction-batch-report = "firmtrace.evaluation.extraction_batch_repor
 firmtrace-extraction-success-rate = "firmtrace.evaluation.extraction_success_rate:main"
 firmtrace-measurements = "firmtrace.evaluation.measurements:main"
 firmtrace-normalization-metrics = "firmtrace.evaluation.normalization_metrics:main"
+firmtrace-publication-figures = "firmtrace.evaluation.publication_figures:main"
 firmtrace-vulnerability-mapping-metrics = "firmtrace.evaluation.vulnerability_mapping_metrics:main"
 
 [tool.setuptools.packages.find]

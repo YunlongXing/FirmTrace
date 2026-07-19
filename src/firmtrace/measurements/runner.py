@@ -29,7 +29,7 @@ class MeasurementRunner:
         product: Optional[str] = None,
         min_component_confidence: float = 0.0,
         min_mapping_confidence: float = 0.0,
-        mapping_status: Optional[str] = "CONFIRMED",
+        mapping_status: Optional[str] = "VERSION_RANGE_MATCH",
     ) -> ReportBundle:
         output_dir = Path(output_dir)
         graph = PropagationGraphAPI(self.repository).build_graph(

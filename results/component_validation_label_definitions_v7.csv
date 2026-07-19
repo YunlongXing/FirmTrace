@@ -1,0 +1,6 @@
+metric,denominator,definition
+component_name_correct,300 precision-sample rows,manual label indicates that the named canonical family is supported by firmware evidence
+version_correct,300 precision-sample rows including NA handling,extracted version string is a plausible version for the named component
+canonical_family_correct,300 precision-sample rows,raw evidence maps to the selected canonical component family
+version_eligible,300 precision-sample rows,row has enough version evidence to enter advisory range comparison
+release_inventory_completeness,120 release-level inventory checks,package/manifest-derived reference inventory is sufficiently covered by detected tracked families

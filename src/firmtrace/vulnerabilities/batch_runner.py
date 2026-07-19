@@ -12,6 +12,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 from firmtrace.collection.download_runs import write_csv, write_json, write_jsonl
 from firmtrace.collection.records import utc_now_iso
 from firmtrace.vulnerabilities.clients import VulnerabilitySourceBundle
+from firmtrace.vulnerabilities.records import normalize_mapping_status
 from firmtrace.vulnerabilities.run_mapper import MAPPING_FIELDS, map_vulnerability_run
 from firmtrace.vulnerabilities.versioning import is_unknown_version
 
@@ -28,6 +29,10 @@ BATCH_SUMMARY_FIELDS = [
     "query_error_rows",
     "mapping_rows",
     "unique_vulnerabilities",
+    "version_range_match_mappings",
+    "context_compatible_mappings",
+    "validated_exposure_mappings",
+    "ambiguous_mappings",
     "confirmed_mappings",
     "potential_mappings",
     "status",
@@ -38,6 +43,10 @@ STATUS_SUMMARY_FIELDS = [
     "group_type",
     "group_value",
     "mapping_rows",
+    "version_range_match_mappings",
+    "context_compatible_mappings",
+    "validated_exposure_mappings",
+    "ambiguous_mappings",
     "confirmed_mappings",
     "potential_mappings",
     "unique_vulnerabilities",
@@ -258,7 +267,9 @@ def _batch_row(
     status: str,
     error: str,
 ) -> Dict[str, Any]:
-    status_counts = summary.get("mapping_status_counts") or {}
+    status_counts = Counter(
+        {normalize_mapping_status(key): value for key, value in (summary.get("mapping_status_counts") or {}).items()}
+    )
     return {
         "batch_id": batch_id,
         "batch_component": component,
@@ -271,8 +282,12 @@ def _batch_row(
         "query_error_rows": summary.get("query_error_rows", 0),
         "mapping_rows": summary.get("mapping_rows", 0),
         "unique_vulnerabilities": summary.get("unique_vulnerabilities", 0),
-        "confirmed_mappings": status_counts.get("CONFIRMED", 0),
-        "potential_mappings": status_counts.get("POTENTIAL", 0),
+        "version_range_match_mappings": status_counts.get("VERSION_RANGE_MATCH", 0),
+        "context_compatible_mappings": status_counts.get("CONTEXT_COMPATIBLE", 0),
+        "validated_exposure_mappings": status_counts.get("VALIDATED_EXPOSURE", 0),
+        "ambiguous_mappings": status_counts.get("AMBIGUOUS", 0),
+        "confirmed_mappings": status_counts.get("VERSION_RANGE_MATCH", 0),
+        "potential_mappings": status_counts.get("AMBIGUOUS", 0),
         "status": status,
         "error": error,
     }
@@ -302,13 +317,17 @@ def _status_summary(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def _status_row(group_type: str, group_value: str, rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    counts = Counter(row.get("mapping_status") for row in rows)
+    counts = Counter(normalize_mapping_status(row.get("mapping_status")) for row in rows)
     return {
         "group_type": group_type,
         "group_value": group_value,
         "mapping_rows": len(rows),
-        "confirmed_mappings": counts.get("CONFIRMED", 0),
-        "potential_mappings": counts.get("POTENTIAL", 0),
+        "version_range_match_mappings": counts.get("VERSION_RANGE_MATCH", 0),
+        "context_compatible_mappings": counts.get("CONTEXT_COMPATIBLE", 0),
+        "validated_exposure_mappings": counts.get("VALIDATED_EXPOSURE", 0),
+        "ambiguous_mappings": counts.get("AMBIGUOUS", 0),
+        "confirmed_mappings": counts.get("VERSION_RANGE_MATCH", 0),
+        "potential_mappings": counts.get("AMBIGUOUS", 0),
         "unique_vulnerabilities": len({row.get("vulnerability_id") for row in rows}),
     }
 
@@ -321,13 +340,17 @@ def _top_vulnerabilities(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]
     for vulnerability_id, vuln_rows in grouped.items():
         if not vulnerability_id:
             continue
-        counts = Counter(row.get("mapping_status") for row in vuln_rows)
+        counts = Counter(normalize_mapping_status(row.get("mapping_status")) for row in vuln_rows)
         output.append(
             {
                 "vulnerability_id": vulnerability_id,
                 "mapping_rows": len(vuln_rows),
-                "confirmed_mappings": counts.get("CONFIRMED", 0),
-                "potential_mappings": counts.get("POTENTIAL", 0),
+                "version_range_match_mappings": counts.get("VERSION_RANGE_MATCH", 0),
+                "context_compatible_mappings": counts.get("CONTEXT_COMPATIBLE", 0),
+                "validated_exposure_mappings": counts.get("VALIDATED_EXPOSURE", 0),
+                "ambiguous_mappings": counts.get("AMBIGUOUS", 0),
+                "confirmed_mappings": counts.get("VERSION_RANGE_MATCH", 0),
+                "potential_mappings": counts.get("AMBIGUOUS", 0),
                 "vendors": len({row.get("vendor") for row in vuln_rows}),
                 "firmware": len({row.get("record_id") for row in vuln_rows}),
                 "components": len({row.get("canonical_component") for row in vuln_rows}),

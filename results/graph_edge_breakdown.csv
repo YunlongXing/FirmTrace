@@ -1,0 +1,7 @@
+edge_type,source_node,target_node,count,legacy_source
+PRODUCES,Vendor,Product,1118,produces
+HAS_RELEASE,Product,FirmwareRelease,7158,produces
+CONTAINS,FirmwareRelease,ComponentVersion,57370,contains
+INSTANCE_OF,ComponentVersion,Component,14498,reuses
+MATCHES_ADVISORY,FirmwareRelease,Advisory,5886480,affected_by
+TOTAL,,,5966624,

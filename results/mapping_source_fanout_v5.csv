@@ -1,0 +1,4 @@
+source_profile,mapping_rows,note
+NVD_OR_OSV_DERIVED_COMPACT,8128250,compact artifact does not retain raw per-source overlap needed to split NVD-only/OSV-only
+VERSION_RANGE_SUPPORTED_PRIMARY,6320570,primary range-supported rows after version-gated filtering
+POTENTIAL_OR_AMBIGUOUS,1807680,upper-bound rows with unresolved evidence

@@ -1,0 +1,11 @@
+vulnerability_id,component,all_merged_post_disclosure_releases,primary_direct_join_post_disclosure_releases,direct_join_share_percent,all_merged_vendors,all_merged_products,profile
+CVE-2022-35252,curl,1233,1124,91.2,13,409,range_only_post_disclosure
+CVE-2022-32221,curl,1216,1107,91.0,13,408,range_only_post_disclosure
+CVE-2023-27533,curl,1200,1092,91.0,14,404,range_only_post_disclosure
+CVE-2022-43552,curl,1164,1056,90.7,13,407,range_only_post_disclosure
+CVE-2022-32206,curl,1075,966,89.9,13,387,range_only_post_disclosure
+CVE-2023-27534,curl,1044,1001,95.9,14,403,range_only_post_disclosure
+CVE-2022-28391,BusyBox,997,990,99.3,16,296,range_only_post_disclosure
+CVE-2023-28319,curl,982,881,89.7,13,227,range_only_post_disclosure
+CVE-2023-28320,curl,982,881,89.7,13,227,range_only_post_disclosure
+CVE-2023-28321,curl,982,881,89.7,13,227,range_only_post_disclosure

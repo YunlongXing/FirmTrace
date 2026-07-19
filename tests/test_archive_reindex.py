@@ -9,7 +9,7 @@ def test_plan_archive_reindex_preserves_batch_run_prefix(tmp_path):
 
     plan = plan_archive_reindex(
         run_dirs=[str(run_dir)],
-        archive_root="/srv/firmtrace_archive/metadata_baseline_v2_20260602",
+        archive_root="/home/dragon/firmtrace_archive/metadata_baseline_v2_20260602",
         output_dir=str(tmp_path / "reindex-plan"),
         name="fixture_reindex",
     )

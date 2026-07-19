@@ -1,0 +1,8 @@
+metric,full_longitudinal,single_current_release,delta,interpretation
+release_records_with_advisory_rows,5891,899,4992,historical release records absent from single-current-release view
+firmware_advisory_pairs,4333084,916784,3416300,historical-only pair rows under compact pair index
+top_advisory,CVE-2023-5678,CVE-2026-1965,rank_leader_changes,single-current-release and full-history views rank different advisories first
+top10_overlap,0,10,10,top-10 advisory rows not shared across views
+product_component_version_episodes,10584,not_observable,requires_history,episode segmentation requires at least two ordered releases or singleton lower-bound records
+observed_range_exit_transitions,1270,not_observable,requires_later_comparable_release,range-exit transitions cannot be measured from one current image per product key
+regression_or_reintroduction_events,not_recomputed_from_compact_result_bundle,not_observable,queued,requires complete component-version state across adjacent releases

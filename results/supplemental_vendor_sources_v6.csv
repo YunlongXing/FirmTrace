@@ -1,0 +1,5 @@
+vendor,selected9k_rows,primary_direct_join_rows,supplemental_rows,supplemental_reason,primary_profile_inclusion
+AVM,0,0,135,selected=0 vendor from earlier/supplemental run,primary_direct_only_rows_only
+MikroTik,0,0,48,selected=0 vendor from earlier/supplemental run,primary_direct_only_rows_only
+QNAP,2340,2218,1252,merged timeline has rows outside selected direct IDs,primary_direct_only_rows_only
+Synology,211,211,427,merged timeline has rows outside selected direct IDs,primary_direct_only_rows_only

@@ -1,0 +1,8 @@
+vulnerability_id,conflict_class,primary_profile_action,component_from_current_artifact,vendor_count_current_artifact,firmware_count_current_artifact,detail
+CVE-1999-0656,CONFIGURATION_RELATED,EXCLUDE_UNTIL_MANUAL_RESOLUTION,,,,"configuration issue, excluded from component-version claims"
+CVE-2006-2935,SOURCE_CONFLICT_RANGE;MODIFIED_AFTER_ENRICHMENT,EXCLUDE_UNTIL_MANUAL_RESOLUTION,,,,SOURCE_CONFLICT_RANGE;MODIFIED_AFTER_ENRICHMENT
+CVE-2007-4998,SOURCE_CONFLICT_COMPONENT,EXCLUDE_UNTIL_MANUAL_RESOLUTION,,,,component label/source mismatch; not treated as Linux kernel primary evidence
+CVE-2025-60876,SOURCE_CONFLICT_RANGE;MODIFIED_AFTER_ENRICHMENT,EXCLUDE_UNTIL_MANUAL_RESOLUTION,BusyBox,17,2169,BusyBox range conflict and modified enrichment; excluded pending manual resolution
+CVE-2022-48174,SUBCOMPONENT_OR_APPLET,EXCLUDE_UNTIL_MANUAL_RESOLUTION,BusyBox,17,2156,requires dependency/runtime conditions; retained only as methodological negative case
+CVE-2025-0725,DEPENDENCY_VERSION;RUNTIME_CODE_PATH,EXCLUDE_UNTIL_MANUAL_RESOLUTION,curl,17,2261,requires dependency/runtime conditions; retained only as methodological negative case
+CVE-2025-46394,SUBCOMPONENT_OR_APPLET,EXCLUDE_UNTIL_MANUAL_RESOLUTION,BusyBox,17,2169,requires dependency/runtime conditions; retained only as methodological negative case

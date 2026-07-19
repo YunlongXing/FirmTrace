@@ -1,0 +1,6 @@
+state,count,primary_use
+FULL_RANGE_EXIT,1270,observed range-exit transition
+UNKNOWN_NONCOMPARABLE,607,not treated as remediation
+RIGHT_CENSORED,6880,no later range-exit observed
+PARTIAL_REMEDIATION,not_recomputed_from_compact_result_bundle,schema state; CVE-level range sets required
+REINTRODUCTION_EVENT,not_recomputed_from_compact_result_bundle,longitudinal delta queue

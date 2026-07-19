@@ -1,0 +1,26 @@
+canonical_component,indexed_observations,unique_advisories,p50,p90,p95,max,source_profile,interpretation
+Linux kernel,2654,7354,1504,1507,1510,1511,NVD_OR_OSV_DERIVED,Linux kernel explains the high p95 tail
+OpenSSL,6682,274,46,66,68,87,NVD_OR_OSV_DERIVED,component-level compact fanout
+curl,4858,138,40,70,73,77,NVD_OR_OSV_DERIVED,component-level compact fanout
+Samba,160,122,62,74,74,86,NVD_OR_OSV_DERIVED,component-level compact fanout
+libxml2,536,88,28,74,74,75,NVD_OR_OSV_DERIVED,component-level compact fanout
+OpenSSH,252,84,17,58,58,58,NVD_OR_OSV_DERIVED,component-level compact fanout
+wolfSSL,124,76,65,66,66,67,NVD_OR_OSV_DERIVED,component-level compact fanout
+Expat,1065,61,55,60,60,60,NVD_OR_OSV_DERIVED,component-level compact fanout
+mbedTLS,311,51,36,44,44,45,NVD_OR_OSV_DERIVED,component-level compact fanout
+dnsmasq,760,47,20,26,26,26,NVD_OR_OSV_DERIVED,component-level compact fanout
+NTP,302,41,17,17,17,40,NVD_OR_OSV_DERIVED,component-level compact fanout
+BusyBox,2934,40,17,21,21,23,NVD_OR_OSV_DERIVED,component-level compact fanout
+hostapd,931,39,18,27,27,35,NVD_OR_OSV_DERIVED,component-level compact fanout
+wpa_supplicant,2176,36,6,23,23,27,NVD_OR_OSV_DERIVED,component-level compact fanout
+SQLite,153,30,29,29,29,29,NVD_OR_OSV_DERIVED,component-level compact fanout
+lighttpd,956,30,2,3,9,22,NVD_OR_OSV_DERIVED,component-level compact fanout
+Avahi,1466,19,18,18,18,18,NVD_OR_OSV_DERIVED,component-level compact fanout
+Dropbear SSH,467,16,3,12,16,16,NVD_OR_OSV_DERIVED,component-level compact fanout
+OpenVPN,675,15,2,12,12,13,NVD_OR_OSV_DERIVED,component-level compact fanout
+zlib,2027,12,4,8,8,8,NVD_OR_OSV_DERIVED,component-level compact fanout
+miniupnpd,1884,11,5,9,9,9,NVD_OR_OSV_DERIVED,component-level compact fanout
+libpcap,1843,10,7,8,8,8,NVD_OR_OSV_DERIVED,component-level compact fanout
+PPP,1064,6,4,5,5,5,NVD_OR_OSV_DERIVED,component-level compact fanout
+uClibc,611,5,3,5,5,5,NVD_OR_OSV_DERIVED,component-level compact fanout
+iptables,586,4,1,3,3,3,NVD_OR_OSV_DERIVED,component-level compact fanout

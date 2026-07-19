@@ -1,0 +1,5 @@
+profile,episode_count,status
+strict_contiguous,10584,primary_recomputed
+gap_1_bridge,not_recomputed_from_compact_artifact,requires release-level missing-observation table
+gap_2_bridge,not_recomputed_from_compact_artifact,requires release-level missing-observation table
+FULL_only,not_recomputed_from_compact_artifact,requires extraction status joined to episode rows

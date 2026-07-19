@@ -19,7 +19,9 @@ NODE_CVE = "CVE"
 EDGE_PRODUCES = "produces"
 EDGE_CONTAINS = "contains"
 EDGE_REUSES = "reuses"
-EDGE_AFFECTED_BY = "affected_by"
+EDGE_MATCHES_ADVISORY = "matches_advisory"
+EDGE_ASSOCIATED_WITH = "associated_with"
+EDGE_AFFECTED_BY = EDGE_MATCHES_ADVISORY
 
 
 class PropagationGraph:
@@ -79,7 +81,7 @@ class PropagationGraph:
         for predecessor in self.graph.predecessors(target):
             edge = self.graph.get_edge_data(predecessor, target, default={})
             node = self.graph.nodes[predecessor]
-            if node.get("node_type") != NODE_FIRMWARE or edge.get("edge_type") != EDGE_AFFECTED_BY:
+            if node.get("node_type") != NODE_FIRMWARE or edge.get("edge_type") != EDGE_MATCHES_ADVISORY:
                 continue
             result.append(
                 {
@@ -116,7 +118,7 @@ class PropagationGraph:
                 versions.add(version_node["version"])
                 for successor in self.graph.successors(version_id):
                     edge = self.graph.get_edge_data(version_id, successor, default={})
-                    if edge.get("edge_type") == EDGE_AFFECTED_BY and self.graph.nodes[successor].get("node_type") == NODE_CVE:
+                    if edge.get("edge_type") == EDGE_MATCHES_ADVISORY and self.graph.nodes[successor].get("node_type") == NODE_CVE:
                         vulnerabilities.add(self.graph.nodes[successor]["vulnerability_id"])
                 for predecessor in self.graph.predecessors(version_id):
                     edge = self.graph.get_edge_data(predecessor, version_id, default={})
@@ -175,7 +177,7 @@ class PropagationGraph:
             if edge.get("edge_type") != EDGE_REUSES or node.get("node_type") != NODE_COMPONENT_VERSION:
                 continue
             if any(
-                self.graph.get_edge_data(predecessor, successor, default={}).get("edge_type") == EDGE_AFFECTED_BY
+                self.graph.get_edge_data(predecessor, successor, default={}).get("edge_type") == EDGE_MATCHES_ADVISORY
                 and self.graph.nodes[successor].get("node_type") == NODE_CVE
                 for successor in self.graph.successors(predecessor)
             ):

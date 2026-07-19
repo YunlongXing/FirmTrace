@@ -1,0 +1,5 @@
+left_censored,right_censored,episode_count
+false,false,1876
+false,true,1438
+true,false,1236
+true,true,6034

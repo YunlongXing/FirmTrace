@@ -1,0 +1,6 @@
+invariant,observed,expected,status
+sum_node_type_counts_equals_graph_nodes,17928,17928,True
+sum_edge_type_counts_equals_graph_edges,5966624,5966624,True
+rq5_denominator_unique_firmware_component_presence,57370,57370,True
+firmware_advisory_pair_count,4333084,4333084,True
+matches_advisory_paths_not_pairs,5886480,5886480,True

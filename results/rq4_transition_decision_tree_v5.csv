@@ -1,0 +1,7 @@
+step,condition,yes,no
+1,later release temporally and structurally comparable?,continue,UNKNOWN_NONCOMPARABLE or RIGHT_CENSORED at timeline end
+2,extraction/component evidence sufficient in later release?,continue,UNKNOWN_NONCOMPARABLE; do not infer removal
+3,verified vendor/backport/removal evidence exists?,assign clean state according to evidence,continue
+4,later component version known?,compare advisory sets,UNKNOWN_NONCOMPARABLE
+5,A_old intersection A_new is empty?,FULLY_CLEAN,PARTIALLY_REMEDIATED or STILL_ASSOCIATED
+6,no clean event yet and more comparable releases remain?,continue scanning,RIGHT_CENSORED

@@ -1,0 +1,6 @@
+metric,full_longitudinal,single_current_release,interpretation
+release_records_with_advisory_rows,5891,899,single-current-release discards historical releases
+firmware_advisory_pairs,4333084,916784,unique firmware-advisory pair rows
+product_component_version_episodes,10584,not_observable_as_episode,episode boundaries require release history
+clean_transitions_observable,1270,0,affected-to-clean transitions require at least two comparable releases
+rq2_top_cve,CVE-2023-5678,CVE-2026-1965,top advisory can be recomputed under single-current-release view

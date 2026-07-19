@@ -1,0 +1,6 @@
+profile,episodes,episodes_ge_2y,episodes_ge_4y,status
+observed_episode_span,10584,977,310,reported
+minimum_two_matching_releases,5435,977,310,reported
+strict_date,not_recomputed_from_compact_result_bundle,,,requires release-level date profile joined to episode rows
+full_only,not_recomputed_from_compact_result_bundle,,,requires extraction status joined to episode rows
+same_date_excluded,not_recomputed_from_compact_result_bundle,,,requires adjacent-release state table

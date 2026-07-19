@@ -1,0 +1,4 @@
+profile,included_rows,primary_use
+RANGE_ONLY,6320570,RQ2/RQ3/RQ4 range-association profile
+STATIC_CONTEXT_CHECKED,0,defined but no nonzero top-row result in frozen artifact
+VALIDATED_EXPOSURE,0,not claimed in primary measurements

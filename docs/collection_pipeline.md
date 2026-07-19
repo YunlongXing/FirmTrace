@@ -398,7 +398,7 @@ The QA command writes:
 - `vendor_summary.csv`: per-vendor counts, seed yield, dates, and missingness
 - `collection_runs.csv`: run status, inserted records, duplicates, and elapsed
   time
-- `qa_findings.csv`: flat QA metric table for spreadsheets and reports
+- `qa_findings.csv`: flat QA metric table for spreadsheets and paper tables
 
 ## Duplicate Detection
 

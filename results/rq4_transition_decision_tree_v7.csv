@@ -1,0 +1,6 @@
+step,predicate,yes,no
+1,same product key and comparable branch/date/extraction evidence?,continue,NON_COMPARABLE
+2,later comparable release exists?,continue,RIGHT_CENSORED
+3,later component version is known?,compare advisory vector,UNKNOWN_EVIDENCE
+4,source-supported backport or removal evidence exists?,mark covered advisories as exited,ordinary disappearance remains UNKNOWN_EVIDENCE
+5,all prior advisory ranges exited?,FULL_RANGE_EXIT,PARTIAL_RANGE_EXIT if any exited; otherwise STILL_ASSOCIATED/RIGHT_CENSORED

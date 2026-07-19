@@ -1,0 +1,6 @@
+mapping_outcome,rows,definition
+VERSION_RANGE_MATCH,6320570,versioned component row intersects affected-version rule
+CONTEXT_COMPATIBLE,0,all statically checkable extra conditions satisfied
+VALIDATED_EXPOSURE,0,external/manual/runtime evidence supports exposure beyond range match
+AMBIGUOUS,1807680,"plausible but unresolved affected range, CPE, source, or condition"
+SKIPPED_UNKNOWN_VERSION,139412,normalized rows skipped because version is unknown

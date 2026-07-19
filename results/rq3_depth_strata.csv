@@ -1,0 +1,4 @@
+timeline_depth_stratum,episode_count,p75_days,p90_days,episodes_ge_2_years,right_censored_share
+>=2 dated releases,7846,342,876,977,0.6034
+>=5 dated releases,4318,497,1152,773,0.4134
+>=10 dated releases,2683,342,1107,385,0.2508

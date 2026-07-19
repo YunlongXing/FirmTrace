@@ -172,10 +172,10 @@ PYTHONPATH=src python3 scripts/generate_date_quality_sensitivity.py \
 ```
 
 The strict profiles (`confidence_ge_0_7` and
-`conservative_no_embedded_pre2010`) are expected to be non-empty for a
-quality-filtered baseline. An empty strict profile means date confidence is not
-flowing through the timeline/RQ rows and the patch-delay/survival claims are
-not ready for strong interpretation.
+`conservative_no_embedded_pre2010`) are expected to be non-empty for a paper
+baseline. An empty strict profile means date confidence is not flowing through
+the timeline/RQ rows and the patch-delay/survival claims are not ready for
+strong interpretation.
 
 ## Full-Run Artifact Outputs
 

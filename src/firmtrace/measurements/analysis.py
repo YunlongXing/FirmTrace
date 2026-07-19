@@ -8,8 +8,8 @@ from statistics import mean, median
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from firmtrace.propagation.graph import (
-    EDGE_AFFECTED_BY,
     EDGE_CONTAINS,
+    EDGE_MATCHES_ADVISORY,
     EDGE_REUSES,
     NODE_COMPONENT,
     NODE_COMPONENT_VERSION,
@@ -183,7 +183,7 @@ class MeasurementAnalyzer:
 
     def rq4_vendor_patch_delay(self, top_n: int = 20) -> MeasurementResult:
         releases_by_product = self._releases_by_product()
-        affected_by_product_vuln: Dict[Tuple[str, str, str, str, str], set] = defaultdict(set)
+        associated_by_product_vuln: Dict[Tuple[str, str, str, str, str], set] = defaultdict(set)
         component_by_product_vuln: Dict[Tuple[str, str, str, str, str], str] = {}
         for row in self.vulnerability_rows:
             if not row.get("record_id"):
@@ -195,11 +195,11 @@ class MeasurementAnalyzer:
                 row["vulnerability_id"],
                 row["canonical_id"],
             )
-            affected_by_product_vuln[key].add(row["record_id"])
+            associated_by_product_vuln[key].add(row["record_id"])
             component_by_product_vuln[key] = row["canonical_component"]
 
         vendor_stats: Dict[str, Dict[str, Any]] = defaultdict(lambda: {"delays": [], "patched": 0, "unpatched": 0, "products": set(), "examples": []})
-        for key, affected_ids in affected_by_product_vuln.items():
+        for key, affected_ids in associated_by_product_vuln.items():
             vendor, product, model, vulnerability_id, canonical_id = key
             releases = releases_by_product.get((vendor, product, model), [])
             first_affected = _first_release_index(releases, affected_ids)
@@ -323,8 +323,8 @@ class MeasurementAnalyzer:
                     products.add(firmware_node["product_node_id"])
                 if include_vulnerabilities:
                     for successor in self.graph.successors(version_id):
-                        affected = self.graph.get_edge_data(version_id, successor, default={})
-                        if affected.get("edge_type") == EDGE_AFFECTED_BY and self.graph.nodes[successor].get("node_type") == NODE_CVE:
+                        advisory = self.graph.get_edge_data(version_id, successor, default={})
+                        if advisory.get("edge_type") == EDGE_MATCHES_ADVISORY and self.graph.nodes[successor].get("node_type") == NODE_CVE:
                             vulnerabilities.add(self.graph.nodes[successor]["vulnerability_id"])
             rows.append(
                 {

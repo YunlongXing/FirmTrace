@@ -1,0 +1,6 @@
+stage,count,definition
+rq3_observed_episodes,10584,observed product-component-version episodes
+eligible_transition_searches,8757,product-component transitions eligible for later-release search
+demonstrably_clean_transition,1270,later comparable version outside all old associated advisory ranges
+unknown_or_non_comparable,607,insufficient evidence or structural comparability
+right_censored,6880,no clean later comparable release observed

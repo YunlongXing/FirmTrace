@@ -1,0 +1,6 @@
+criterion,value,interpretation
+selection_date,frozen before revision5 publication pass,tracked set is fixed for reported measurements
+minimum_evidence_support,alias plus component-specific parser available,family must be detectable across extracted firmware
+PURL_or_CPE_support,required for advisory-capable family,families without stable identifiers are not in advisory measurements
+version_parser_availability,required for version-sensitive rows,unknown-version rows remain reuse-only
+manual_exclusions,unmapped long-tail raw names excluded,"RQ5 describes supported tracked set, not all firmware software"

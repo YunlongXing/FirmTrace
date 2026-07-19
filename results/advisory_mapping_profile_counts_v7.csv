@@ -1,0 +1,5 @@
+dimension_a,dimension_b,dimension_c,rows,publication_use
+RANGE_MATCH,CONDITION_UNKNOWN,NOT_VALIDATED,6320570,primary range-association profile
+RANGE_AMBIGUOUS_OR_IDENTITY_AMBIGUOUS,CONDITION_UNKNOWN,NOT_VALIDATED,1807680,sensitivity only
+RANGE_MATCH,CONDITION_SATISFIED,NOT_VALIDATED,0,schema only; no evaluated subset claimed
+RANGE_MATCH,CONDITION_SATISFIED,VALIDATED_EXPOSURE,0,not claimed
