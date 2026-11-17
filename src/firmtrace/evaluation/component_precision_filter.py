@@ -286,6 +286,16 @@ def _row_decision(
 ) -> Optional[Dict[str, str]]:
     if _unknown_version(row.get("version")):
         return None
+    try:
+        identification_metadata = json.loads(row.get("metadata_json") or "{}")
+    except (TypeError, ValueError):
+        identification_metadata = {}
+    if identification_metadata.get("version_status") == "package_binary_conflict":
+        return {
+            "action": "demote_version",
+            "reason": "package_binary_version_conflict",
+            "rule": "same_package_scope_disagrees_on_version",
+        }
     if SECURITY_ADVISORY_VERSION_RE.search(str(row.get("version") or "")):
         return {
             "action": "demote_version",

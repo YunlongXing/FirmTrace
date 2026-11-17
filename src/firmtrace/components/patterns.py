@@ -297,6 +297,12 @@ def normalize_component_version(component: str, version: Optional[str]) -> Optio
 
 
 def find_component_versions(text: str) -> Iterator[Tuple[str, str, str]]:
+    for component, version, matched, _ in find_component_versions_with_context(text):
+        yield component, version, matched
+
+
+def find_component_versions_with_context(text: str) -> Iterator[Tuple[str, str, str, str]]:
+    """Yield a bounded source-string context alongside each version match."""
     for component, pattern in COMPONENT_VERSION_PATTERNS:
         for match in pattern.finditer(text):
             matched = match.group(0)
@@ -310,7 +316,13 @@ def find_component_versions(text: str) -> Iterator[Tuple[str, str, str]]:
                 continue
             version = normalize_component_version(component, match.group(1))
             if version:
-                yield component, version, matched
+                line_start = text.rfind("\n", 0, match.start()) + 1
+                line_end = text.find("\n", match.end())
+                if line_end < 0:
+                    line_end = len(text)
+                context_start = max(line_start, match.start() - 80)
+                context_end = min(line_end, match.end() + 80)
+                yield component, version, matched, text[context_start:context_end]
 
 
 def is_precision_version_claim(
@@ -318,6 +330,8 @@ def is_precision_version_claim(
     version: Optional[str],
     matched_text: str,
     file_path: Optional[str] = None,
+    *,
+    string_context: Optional[str] = None,
 ) -> bool:
     """Return whether a string-derived version is precise enough to keep."""
 
@@ -329,6 +343,9 @@ def is_precision_version_claim(
         return False
     if SHORT_NUMERIC_VERSION_RE.fullmatch(version):
         return False
+    if component == "OpenSSL" and string_context:
+        if re.search(r"\bpart of\s+OpenSSL\b", string_context, re.I):
+            return False
     if component == "uClibc" and UCLIBC_TOOLCHAIN_VERSION_RE.search(matched_text):
         return _is_uclibc_runtime_path(file_path or "")
     if component == "uClibc" and not version.startswith(("0.", "1.")):

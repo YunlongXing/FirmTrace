@@ -3,17 +3,33 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from firmtrace.components.records import (
     ComponentEvidence,
     ComponentIdentification,
+    EVIDENCE_BINARY_STRING,
+    EVIDENCE_ELF_METADATA,
+    EVIDENCE_PACKAGE_METADATA,
     canonical_component_name,
 )
 from firmtrace.components.scoring import ConfidenceScorer
 
 
 HypothesisKey = Tuple[str, str]
+_PACKAGE_SCOPE_RE = re.compile(r"^(.+?\.(?:deb|ipk)_nested)(?:/|$)", re.I)
+_UPSTREAM_VERSION_RE = re.compile(r"^\d+(?:\.\d+)*[a-z]?", re.I)
+
+
+def _package_scope(path: Optional[str]) -> Optional[str]:
+    match = _PACKAGE_SCOPE_RE.match(path or "")
+    return match.group(1) if match else None
+
+
+def _upstream_version(version: str) -> str:
+    match = _UPSTREAM_VERSION_RE.match(version)
+    return match.group(0).casefold() if match else version.casefold()
 
 
 @dataclass
@@ -81,6 +97,27 @@ class EvidenceGraph:
             for component, version in self.hypothesis_edges
             if version != "unknown"
         }
+        conflicts: Dict[str, Dict[str, object]] = {}
+        by_scope: Dict[Tuple[str, str], Dict[str, set[str]]] = {}
+        for item in self.evidence_nodes.values():
+            scope = _package_scope(item.file_path)
+            if not scope or not item.version:
+                continue
+            sources = by_scope.setdefault((item.normalized_component, scope), {"package": set(), "binary": set()})
+            if item.source_type == EVIDENCE_PACKAGE_METADATA:
+                sources["package"].add(item.version)
+            elif item.source_type in {EVIDENCE_BINARY_STRING, EVIDENCE_ELF_METADATA}:
+                sources["binary"].add(item.version)
+        for (component, scope), versions in by_scope.items():
+            package_upstream = {_upstream_version(version) for version in versions["package"]}
+            binary_upstream = {_upstream_version(version) for version in versions["binary"]}
+            if package_upstream and binary_upstream and package_upstream.isdisjoint(binary_upstream):
+                conflicts[component] = {
+                    "version_status": "package_binary_conflict",
+                    "conflict_scope": scope,
+                    "package_versions": sorted(versions["package"]),
+                    "binary_versions": sorted(versions["binary"]),
+                }
         for (component_name, version), evidence_ids in self.hypothesis_edges.items():
             if version == "unknown" and component_name in versioned_components:
                 continue
@@ -100,6 +137,7 @@ class EvidenceGraph:
                     metadata={
                         "evidence_count": len(evidence),
                         "evidence_types": sorted({item.source_type for item in evidence}),
+                        **conflicts.get(component_name, {}),
                     },
                 )
             )

@@ -11,7 +11,7 @@ def test_plan_archive_sync_includes_reports_firmware_and_extracted_policy(tmp_pa
 
     plan = plan_archive_sync(
         run_dir=str(run_dir),
-        destination="user@archive.example.org:/path/to/firmtrace_archive/baseline",
+        destination="dragon@archive:/home/dragon/firmtrace_archive/baseline",
         output_dir=str(tmp_path / "sync-plan"),
         name="fixture_archive",
         include_firmware=True,
@@ -41,7 +41,7 @@ def test_plan_archive_sync_includes_reports_firmware_and_extracted_policy(tmp_pa
     assert "rsync" in commands
     assert "--files-from" in commands
     assert "--recursive" in commands
-    assert "user@archive.example.org:/path/to/firmtrace_archive/baseline" in commands
+    assert "dragon@archive:/home/dragon/firmtrace_archive/baseline" in commands
     files_from = (tmp_path / "sync-plan" / "archive_sync_firmware_files.txt").read_text(encoding="utf-8")
     assert "by-record/ASUS/fw_asus.bin" in files_from
     assert "by-record/Linksys/fw_failed.bin" in files_from
@@ -115,7 +115,7 @@ def test_plan_archive_sync_uses_scheduled_best_results(tmp_path):
 
     plan = plan_archive_sync(
         run_dir=str(run_dir),
-        destination="user@archive.example.org:/path/to/firmtrace_archive/baseline",
+        destination="dragon@archive:/home/dragon/firmtrace_archive/baseline",
         output_dir=str(tmp_path / "sync-scheduled"),
         include_firmware=True,
         firmware_root=str(firmware_root),
@@ -145,7 +145,7 @@ def test_plan_archive_sync_batches_extracted_trees_from_scheduled_summary(tmp_pa
 
     plan = plan_archive_sync(
         run_dir=str(run_dir),
-        destination="user@archive.example.org:/path/to/firmtrace_archive/baseline",
+        destination="dragon@archive:/home/dragon/firmtrace_archive/baseline",
         output_dir=str(tmp_path / "sync-scheduled-summary"),
         include_firmware=True,
         firmware_root=str(firmware_root),
@@ -193,7 +193,7 @@ def test_plan_archive_sync_preserves_scheduled_run_prefix_for_extracted_trees(tm
 
     plan = plan_archive_sync(
         run_dir=str(batch_run),
-        destination="user@archive.example.org:/path/to/firmtrace_archive/metadata_baseline",
+        destination="dragon@archive:/home/dragon/firmtrace_archive/metadata_baseline_v2_20260602",
         output_dir=str(tmp_path / "sync-batch-prefix"),
         include_firmware=True,
         firmware_root=str(firmware_root),
@@ -225,7 +225,7 @@ def test_archive_sync_execute_prepares_remote_destination(tmp_path):
 
     plan = archive_sync(
         run_dir=str(run_dir),
-        destination="user@archive.example.org:/path/to/firmtrace_archive/baseline",
+        destination="dragon@archive:/home/dragon/firmtrace_archive/baseline",
         output_dir=str(tmp_path / "sync-remote"),
         execute=True,
         runner=fake_runner,
@@ -234,10 +234,10 @@ def test_archive_sync_execute_prepares_remote_destination(tmp_path):
     assert plan["execution"]["success"] is True
     assert calls[0] == [
         "ssh",
-        "user@archive.example.org",
+        "dragon@archive",
         "mkdir",
         "-p",
-        "/path/to/firmtrace_archive/baseline/reports/extraction_runs/pilot_3",
+        "/home/dragon/firmtrace_archive/baseline/reports/extraction_runs/pilot_3",
     ]
     assert calls[1][0] == "rsync"
 

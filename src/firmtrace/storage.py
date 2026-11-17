@@ -14,6 +14,7 @@ from sqlalchemy import (
     distinct,
     Float,
     ForeignKey,
+    func,
     Index,
     Integer,
     String,
@@ -519,7 +520,7 @@ class FirmwareRepository:
             normalized_components = session.query(NormalizedComponentORM).count()
             vulnerability_mappings = session.query(VulnerabilityMappingORM).count()
             firmware_timelines = session.query(FirmwareTimelineORM).count()
-            vendors = session.query(distinct(FirmwareRecordORM.vendor)).count()
+            vendors = session.scalar(select(func.count(distinct(FirmwareRecordORM.vendor))))
             return {
                 "records": records,
                 "sources": sources,

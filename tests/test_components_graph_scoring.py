@@ -68,3 +68,41 @@ def test_unversioned_symbol_only_hypothesis_has_lower_confidence():
 
     assert identifications[0].version == "unknown"
     assert 0.35 < identifications[0].confidence < 0.50
+
+
+def test_same_nested_package_version_conflict_is_explicit():
+    scope = "recursive/openssl_1.0.2t_all.deb_nested"
+    graph = EvidenceGraph.from_evidence(
+        [
+            ComponentEvidence(
+                source_type=EVIDENCE_PACKAGE_METADATA,
+                component_name="OpenSSL",
+                version="1.0.2t-25556-s2",
+                confidence=0.99,
+                file_path=f"{scope}/control.tar.gz_nested/control",
+            ),
+            ComponentEvidence(
+                source_type=EVIDENCE_BINARY_STRING,
+                component_name="OpenSSL",
+                version="1.0.2u-fips",
+                confidence=0.96,
+                file_path=f"{scope}/data.tar.gz_nested/usr/lib/libcrypto.so",
+            ),
+        ]
+    )
+    identifications = graph.identify()
+    assert {row.version for row in identifications} == {"1.0.2t-25556-s2", "1.0.2u-fips"}
+    for row in identifications:
+        assert row.metadata["version_status"] == "package_binary_conflict"
+        assert row.metadata["conflict_scope"] == scope
+
+
+def test_package_build_suffix_does_not_create_conflict():
+    scope = "recursive/openssl_1.0.2u_all.deb_nested"
+    graph = EvidenceGraph.from_evidence(
+        [
+            ComponentEvidence(EVIDENCE_PACKAGE_METADATA, "OpenSSL", "1.0.2u-25556-s2", 0.99, f"{scope}/control"),
+            ComponentEvidence(EVIDENCE_BINARY_STRING, "OpenSSL", "1.0.2u-fips", 0.96, f"{scope}/usr/lib/libcrypto.so"),
+        ]
+    )
+    assert all("version_status" not in row.metadata for row in graph.identify())

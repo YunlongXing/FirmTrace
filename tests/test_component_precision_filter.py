@@ -76,6 +76,30 @@ def test_component_precision_filter_keeps_package_metadata_version(tmp_path):
     assert top1[0]["raw_version"] == "2.9.14"
 
 
+def test_component_precision_filter_demotes_package_binary_conflict(tmp_path):
+    normalized_dir = tmp_path / "normalized"
+    component_dir = tmp_path / "components"
+    normalized_dir.mkdir()
+    component_dir.mkdir()
+    row = _normalized_row(1, "Synology", "OpenSSL", "1.0.2u-fips", "pkg:generic/openssl@1.0.2u-fips", "cpe:2.3:a:openssl:openssl:1.0.2u-fips:*:*:*:*:*:*:*")
+    _write_jsonl(normalized_dir / "normalized_components.jsonl", [row])
+    _write_jsonl(normalized_dir / "normalized_top1_components.jsonl", [row])
+    identification = _identification_row(1, "Synology", "OpenSSL", "1.0.2u-fips", [_evidence("binary_string", "OpenSSL", "1.0.2u-fips", "openssl.deb_nested/usr/lib/libcrypto.so", "OpenSSL 1.0.2u-fips")])
+    identification["metadata_json"] = json.dumps({"version_status": "package_binary_conflict"})
+    _write_jsonl(component_dir / "component_identifications.jsonl", [identification])
+
+    summary = filter_component_normalization_run(
+        normalized_run_dir=str(normalized_dir),
+        component_run_dir=str(component_dir),
+        output_dir=str(tmp_path / "filtered"),
+    )
+
+    assert summary["reason_counts"] == {"package_binary_version_conflict": 1}
+    result = _read_jsonl(tmp_path / "filtered" / "normalized_top1_components.jsonl")[0]
+    assert result["raw_version"] == "unknown"
+    assert result["purl"] == "pkg:generic/openssl"
+
+
 def test_component_precision_filter_demotes_multi_version_weak_fanout(tmp_path):
     normalized_dir = tmp_path / "normalized"
     component_dir = tmp_path / "components"
@@ -390,3 +414,38 @@ def _write_jsonl(path, rows):
 
 def _read_jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def test_openssl_102_banner_alone_does_not_restore_version():
+    from firmtrace.evaluation.component_precision_filter import _soname_version_conflict
+
+    evidence = [{
+        "source_type": "binary_string",
+        "version": "1.0.2u",
+        "file_path": "usr/lib/libcrypto.so.1.0.0",
+        "matched_text": "OpenSSL 1.0.2u",
+    }]
+    assert _soname_version_conflict("OpenSSL", "1.0.2u", evidence)
+    assert _soname_version_conflict("OpenSSL", "1.1.0", evidence)
+    assert _soname_version_conflict("OpenSSL", "1.0.2u-fips", evidence)
+
+    path_only = [{
+        "source_type": "binary_string",
+        "version": "1.0.2",
+        "file_path": "DSM-Security.json",
+        "matched_text": "openssl-1.0.2",
+    }, {"source_type": "file_path", "version": None,
+        "file_path": "usr/lib/libcrypto.so.1.0.0", "matched_text": "libcrypto.so.1.0.0"}]
+    assert _soname_version_conflict("OpenSSL", "1.0.2", path_only)
+
+
+def test_openssl_101_still_conflicts_with_soname_11():
+    from firmtrace.evaluation.component_precision_filter import _soname_version_conflict
+
+    evidence = [{
+        "source_type": "binary_string",
+        "version": "1.0.1f",
+        "file_path": "usr/lib/libssl.so.1.1",
+        "matched_text": "OpenSSL 1.0.1f",
+    }]
+    assert _soname_version_conflict("OpenSSL", "1.0.1f", evidence)

@@ -48,6 +48,27 @@ def test_extracts_apk_package_metadata(tmp_path):
     }
 
 
+def test_nested_deb_control_and_combined_binary_context(tmp_path):
+    package = tmp_path / "recursive/openssl_1.0.2t_all.deb_nested"
+    control = package / "control.tar.gz_nested/control"
+    control.parent.mkdir(parents=True)
+    control.write_text("Package: openssl-1.0.2-apollolake-bin\nVersion: 1.0.2t-25556-s2\n", encoding="utf-8")
+    library = package / "data.tar.gz_nested/usr/lib/libcrypto.so"
+    library.parent.mkdir(parents=True)
+    library.write_bytes(
+        b"\x7fELF\x00OpenSSL 1.0.2u-fips 20 Dec 2019\x00"
+        b"MD4 part of OpenSSL 1.0.2u 20 Dec 2019\x00"
+    )
+
+    evidence = ComponentEvidenceExtractor().extract(tmp_path)
+    versions = {(item.source_type, item.version) for item in evidence if item.component_name == "OpenSSL" and item.version}
+    assert (EVIDENCE_PACKAGE_METADATA, "1.0.2t-25556-s2") in versions
+    assert (EVIDENCE_BINARY_STRING, "1.0.2u-fips") in versions
+    assert (EVIDENCE_BINARY_STRING, "1.0.2u") not in versions
+    assert (EVIDENCE_BINARY_STRING, "1.0.2-apollolake-bin") not in versions
+    assert any(item.metadata.get("string_context") for item in evidence if item.source_type == EVIDENCE_BINARY_STRING)
+
+
 def test_extracts_elf_metadata_from_elf_file(tmp_path):
     elf = tmp_path / "usr/lib/libcrypto.so.1.0.1u"
     elf.parent.mkdir(parents=True)
@@ -56,6 +77,23 @@ def test_extracts_elf_metadata_from_elf_file(tmp_path):
     evidence = ComponentEvidenceExtractor().extract_elf_metadata(tmp_path)
 
     assert any(item.component_name == "OpenSSL" and item.version == "1.0.1u" for item in evidence)
+
+
+def test_openssl_module_strings_do_not_create_upstream_version_claims(tmp_path):
+    library = tmp_path / "usr/lib/libcrypto.so.1.0.0"
+    library.parent.mkdir(parents=True)
+    library.write_bytes(
+        b"\x7fELF\x00OpenSSL 1.0.2u-fips  20 Dec 2019\x00"
+        b"MD4 part of OpenSSL 1.0.2u  20 Dec 2019\x00"
+    )
+
+    binary = ComponentEvidenceExtractor().extract_binary_string_evidence(tmp_path)
+    elf = ComponentEvidenceExtractor().extract_elf_metadata(tmp_path)
+    for evidence in (binary, elf):
+        openssl = [item for item in evidence if item.component_name == "OpenSSL" and item.version]
+        assert not any(item.version == "1.0.2u" for item in openssl)
+        assert any(item.version == "1.0.2u-fips" for item in openssl)
+        assert any("OpenSSL 1.0.2u-fips" in item.metadata.get("string_context", "") for item in openssl)
 
 
 def test_binary_version_parser_ignores_config_suffixes_and_zlib_abi_symbols(tmp_path):

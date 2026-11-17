@@ -4,6 +4,8 @@ FIRMTRACE is a longitudinal measurement framework for IoT firmware supply-chain 
 
 This public repository contains the code, tests, documentation, and machine-readable result snapshot needed to reproduce the framework-level measurements. It intentionally does not contain raw firmware binaries, extracted firmware trees, manuscript text, generated paper figures, generated paper tables, or review workbooks.
 
+The November 2026 private dataset freeze is **not** published here. The `results/` directory is a historical machine-readable snapshot, not a refreshed analysis of that freeze. In particular, version-range associations must not be read as verified device vulnerabilities or proof of multi-year CVE survival. The current update publishes source and tests only.
+
 ## Repository Layout
 
 - `src/firmtrace/`: collection, extraction, component identification, normalization, vulnerability mapping, timeline, graph, and measurement code.

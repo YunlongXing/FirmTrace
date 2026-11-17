@@ -49,6 +49,7 @@ IDENTIFICATION_FIELDS = [
     "run_name",
     "detected_at",
     "evidence_json",
+    "metadata_json",
 ]
 
 FIRMWARE_SUMMARY_FIELDS = [
@@ -263,6 +264,7 @@ def _identification_row(
         "run_name": manifest_row.get("run_name") or "",
         "detected_at": data.get("detected_at") or "",
         "evidence_json": json.dumps(evidence, sort_keys=True),
+        "metadata_json": json.dumps(data.get("metadata") or {}, sort_keys=True),
     }
 
 

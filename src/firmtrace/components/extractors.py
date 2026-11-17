@@ -8,7 +8,7 @@ from typing import Dict, Iterable, Iterator, List, Optional, Tuple
 
 from firmtrace.components.patterns import (
     SYMBOL_SIGNATURES,
-    find_component_versions,
+    find_component_versions_with_context,
     find_path_component,
     is_precision_version_claim,
     normalize_package_name,
@@ -154,8 +154,8 @@ class ComponentEvidenceExtractor:
             text = "\n".join(printable_strings(_read_bytes(path)))
             if not text:
                 continue
-            for component, version, matched in find_component_versions(text):
-                if not is_precision_version_claim(component, version, matched, relative):
+            for component, version, matched, context in find_component_versions_with_context(text):
+                if not is_precision_version_claim(component, version, matched, relative, string_context=context):
                     continue
                 evidence.append(
                     ComponentEvidence(
@@ -166,6 +166,7 @@ class ComponentEvidenceExtractor:
                         file_path=relative,
                         extractor="binary_version_strings",
                         matched_text=matched,
+                        metadata={"string_context": context},
                     )
                 )
         return evidence
@@ -195,8 +196,8 @@ class ComponentEvidenceExtractor:
                     )
                 )
             text = "\n".join(printable_strings(_read_bytes(path)))
-            for component, version, matched in find_component_versions(text):
-                if not is_precision_version_claim(component, version, matched, relative):
+            for component, version, matched, context in find_component_versions_with_context(text):
+                if not is_precision_version_claim(component, version, matched, relative, string_context=context):
                     continue
                 evidence.append(
                     ComponentEvidence(
@@ -207,7 +208,7 @@ class ComponentEvidenceExtractor:
                         file_path=relative,
                         extractor="elf_metadata",
                         matched_text=matched,
-                        metadata={"elf": True},
+                        metadata={"elf": True, "string_context": context},
                     )
                 )
         return evidence
@@ -247,6 +248,8 @@ class ComponentEvidenceExtractor:
             if not _is_content_scan_candidate(path, self.max_file_size):
                 continue
             relative = _relative_path(root, path)
+            if _is_package_metadata_path(relative.casefold()):
+                continue
             data = _read_bytes(path)
             is_elf = data.startswith(b"\x7fELF")
             path_match = find_path_component(relative)
@@ -270,8 +273,8 @@ class ComponentEvidenceExtractor:
             text = "\n".join(printable_strings(data))
             if not text:
                 continue
-            for component, version, matched in find_component_versions(text):
-                if not is_precision_version_claim(component, version, matched, relative):
+            for component, version, matched, context in find_component_versions_with_context(text):
+                if not is_precision_version_claim(component, version, matched, relative, string_context=context):
                     continue
                 evidence.append(
                     ComponentEvidence(
@@ -282,6 +285,7 @@ class ComponentEvidenceExtractor:
                         file_path=relative,
                         extractor="binary_version_strings",
                         matched_text=matched,
+                        metadata={"string_context": context},
                     )
                 )
                 if is_elf:
@@ -294,7 +298,7 @@ class ComponentEvidenceExtractor:
                             file_path=relative,
                             extractor="elf_metadata",
                             matched_text=matched,
-                            metadata={"elf": True},
+                            metadata={"elf": True, "string_context": context},
                         )
                     )
             for signature_id, (component, symbols) in SYMBOL_SIGNATURES.items():
@@ -385,6 +389,9 @@ def _parse_debian_style_status(text: str, relative_path: str) -> List[ComponentE
         if not package or not version:
             continue
         component = normalize_package_name(package)
+        if not component and ".deb_nested/" in relative_path.casefold():
+            if re.fullmatch(r"openssl-[0-9][a-z0-9.+-]*-bin", package, re.I):
+                component = "OpenSSL"
         if not component:
             continue
         evidence.append(
@@ -456,7 +463,9 @@ def _parse_colon_fields(text: str) -> Dict[str, str]:
 
 def _is_package_metadata_path(relative_path: str) -> bool:
     return (
-        relative_path.endswith("/opkg/status")
+        (".deb_nested/" in relative_path and relative_path.endswith("/control"))
+        or (".ipk_nested/" in relative_path and relative_path.endswith("/control"))
+        or relative_path.endswith("/opkg/status")
         or relative_path.endswith("opkg/status")
         or relative_path.endswith("/dpkg/status")
         or relative_path.endswith("dpkg/status")
